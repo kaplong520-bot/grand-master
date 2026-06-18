@@ -1,485 +1,936 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Alert Pro - Weekly Subscription</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Grand Lodge — Secret Society of the Enlightened</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Cinzel', 'serif']
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f'
+                        },
+                        lodge: {
+                            900: '#0a0a0f',
+                            800: '#111118',
+                            700: '#1a1a24',
+                            600: '#2a2a38'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
-        :root {
-            --safaricom-green: #49aa33;
-            --saf-mint: #eafcf1;
-            --saf-primary: #1e293b;
-        }
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #e2e8f0;
         }
-        .text-safaricom { color: var(--safaricom-green); }
-        .bg-safaricom { background-color: var(--safaricom-green); }
-        .border-safaricom { border-color: var(--safaricom-green); }
-
-        .support-bar {
-            background: #0f172a; color: #ffffff; font-size: 13px; font-weight: 800;
-            padding: 12px 20px; display: flex; justify-content: space-between;
-            align-items: center; border-bottom: 2px solid var(--safaricom-green);
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 158, 11, 0.12);
         }
-
-        .scanner-line {
-            width: 100%; height: 2px; background: var(--safaricom-green);
-            position: absolute; top: 0; left: 0;
-            box-shadow: 0 0 15px var(--safaricom-green);
-            animation: scan 2s linear infinite;
+        
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(245, 158, 11, 0.15);
         }
-        @keyframes scan {
-            0% { top: 0; }
-            100% { top: 100%; }
+        
+        .hero-mesh {
+            background: radial-gradient(60% 60% at 15% 20%, rgba(245, 158, 11, .15) 0%, transparent 60%), radial-gradient(50% 50% at 85% 15%, rgba(217, 119, 6, .10) 0%, transparent 55%), radial-gradient(60% 60% at 70% 85%, rgba(245, 158, 11, .12) 0%, transparent 60%), linear-gradient(135deg, #0a0a0f 0%, #111118 40%, #1a1a24 100%);
         }
-        @keyframes dot-pulse {
-            0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.5); opacity: 0.5; }
-            100% { transform: scale(1); opacity: 1; }
+        
+        [hidden] {
+            display: none !important;
         }
-        .online-indicator { animation: dot-pulse 2s infinite; }
-
-        #live-toast {
-            position: fixed; bottom: 20px; left: 10px; right: 10px;
-            background: white; padding: 12px; border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            border-left: 4px solid var(--safaricom-green);
-            transform: translateX(-150%); transition: transform 0.5s ease-out;
-            z-index: 1000; max-width: 320px;
+        
+        .form-input {
+            width: 100%;
+            padding: .75rem 1rem;
+            border-radius: .85rem;
+            border: 1.5px solid rgba(245, 158, 11, .25);
+            background: rgba(255, 255, 255, .06);
+            color: #f1f5f9;
         }
-        @media (min-width: 768px) {
-            #live-toast { left: 20px; bottom: 100px; right: auto; }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, .12);
         }
-        #live-toast.show { transform: translateX(0); }
+        
+        .form-input.invalid {
+            border-color: #ef4444;
+        }
+        
+        .form-error {
+            color: #ef4444;
+            font-size: .78rem;
+            min-height: 1rem;
+        }
+        
+        .radio-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            padding: .85rem;
+            border-radius: .85rem;
+            border: 1.5px solid rgba(245, 158, 11, .25);
+            cursor: pointer;
+            background: rgba(255, 255, 255, .04);
+        }
+        
+        .radio-card.selected {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, .12);
+            color: #fbbf24;
+        }
+        
+        input[type=range] {
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(to right, #f59e0b 0%, #f59e0b var(--pct, 40%), rgba(148, 163, 184, .25) var(--pct, 40%), rgba(148, 163, 184, .25) 100%);
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #fff;
+            border: 4px solid #f59e0b;
+            cursor: pointer;
+        }
     </style>
 </head>
-<body class="bg-slate-50">
 
-    <!-- Live Toast Notification -->
-    <div id="live-toast" class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-safaricom">
-            <i class="fas fa-bolt"></i>
-        </div>
-        <div>
-            <p class="text-[10px] font-bold text-slate-400 uppercase">Live Activity</p>
-            <p id="toast-msg" class="text-xs font-bold text-slate-800"></p>
-        </div>
-    </div>
+<body class="min-h-screen antialiased">
 
-    <!-- Support Bar -->
-    <div class="support-bar sticky top-0 z-[60]">
-        <div class="flex items-center gap-2">
-            <i class="fas fa-headset text-safaricom"></i>
-            <span class="uppercase tracking-wider">24/7 SUPPORT</span>
-        </div>
-        <div class="flex items-center gap-4">
-            <a href="tel:0718983330" class="hidden md:block">0718983330</a>
-        </div>
-    </div>
-
-    <div class="bg-slate-900 text-white py-2.5 text-[9px] font-black text-center uppercase tracking-[0.2em] px-4 border-b border-white/10">
-        <span class="text-green-400 animate-pulse">●</span> Status: Online | M-Pesa STK Push Active
-    </div>
-
-    <!-- Main Content -->
-    <div id="landing-page" class="max-w-2xl mx-auto px-4 py-8">
-        <!-- Eligibility Check Step -->
-        <div id="check-step" class="bg-white p-6 md:p-8 rounded-[2rem] shadow-xl border border-slate-100 text-center mb-10">
-            <div class="flex justify-center mb-4">
-                <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center">
-                    <i class="fas fa-briefcase text-safaricom text-3xl"></i>
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="adminLoginModal" class="fixed inset-0 z-[80] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="relative min-h-full grid place-items-center p-4">
+            <div class="glass-strong rounded-3xl w-full max-w-md p-8 shadow-2xl">
+                <div class="text-center mb-6">
+                    <h2 class="font-display text-2xl font-extrabold text-gold-400">Grand Master Access</h2>
                 </div>
-            </div>
-            <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 mb-1">Job Alert Pro</h1>
-            <p class="text-[10px] md:text-[11px] font-bold text-safaricom uppercase tracking-widest mb-6">Weekly Job Notifications • KES 10 / Week</p>
-
-            <div class="relative mb-4">
-                <i class="fas fa-phone-alt absolute left-4 top-5 text-slate-400"></i>
-                <input type="number" id="checkPhone" placeholder="Enter M-Pesa Number" 
-                    class="w-full pl-12 pr-4 py-5 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-safaricom outline-none text-lg font-bold">
-            </div>
-
-            <button id="eligibilityBtn" onclick="startVerification()" 
-                class="w-full bg-safaricom text-white font-bold py-5 rounded-2xl shadow-lg active:scale-95 transition-all">
-                Check Eligibility <i class="fas fa-chevron-right text-xs ml-2"></i>
-            </button>
-
-            <!-- Payment Reason -->
-            <div class="mt-6 bg-amber-50 border border-amber-200 rounded-xl p-4 text-left">
-                <h3 class="font-bold text-amber-800 text-sm flex items-center gap-2 mb-1">
-                    <i class="fas fa-info-circle"></i> Payment Reason
-                </h3>
-                <p class="text-amber-700 text-xs leading-relaxed">
-                    You are subscribing to <strong>Job Alert Pro Weekly</strong>. A payment of 
-                    <strong>KES 10</strong> is charged weekly to deliver curated job listings directly to your email.
-                </p>
-            </div>
-
-            <!-- Instructions -->
-            <div class="mt-4 bg-white border border-slate-200 rounded-xl p-4 text-left">
-                <h3 class="font-bold text-slate-700 text-sm flex items-center gap-2 mb-3">
-                    <i class="fas fa-list-ol text-safaricom"></i> How to Pay
-                </h3>
-                <div class="space-y-2">
-                    <div class="flex items-start gap-2">
-                        <span class="w-6 h-6 bg-safaricom text-white rounded-full flex items-center justify-center text-[10px] font-bold shrink-0">1</span>
-                        <p class="text-xs text-slate-600">Enter your M-Pesa registered phone number</p>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <span class="w-6 h-6 bg-safaricom text-white rounded-full flex items-center justify-center text-[10px] font-bold shrink-0">2</span>
-                        <p class="text-xs text-slate-600">Click "Subscribe Now" — you'll receive an STK push prompt on your phone</p>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <span class="w-6 h-6 bg-safaricom text-white rounded-full flex items-center justify-center text-[10px] font-bold shrink-0">3</span>
-                        <p class="text-xs text-slate-600">Enter your M-Pesa PIN to authorize the KES 10 payment</p>
-                    </div>
-                    <div class="flex items-start gap-2">
-                        <span class="w-6 h-6 bg-safaricom text-white rounded-full flex items-center justify-center text-[10px] font-bold shrink-0">4</span>
-                        <p class="text-xs text-slate-600">You're subscribed! First job alert arrives within 24 hours</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Verifying Step -->
-        <div id="verifying-step" class="hidden bg-white p-12 rounded-[2rem] shadow-xl text-center mb-10 relative overflow-hidden">
-            <div class="scanner-line"></div>
-            <div class="w-16 h-16 border-4 border-safaricom border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
-            <h3 class="text-xl font-bold text-slate-800 mb-2" id="status-text">Connecting...</h3>
-            <p class="text-sm text-slate-500" id="sub-status-text">Verifying your M-Pesa number...</p>
-        </div>
-
-        <!-- Result Step -->
-        <div id="result-step" class="hidden bg-white p-6 md:p-10 rounded-[2rem] shadow-xl text-center mb-10 border-2 border-safaricom">
-            <i class="fas fa-check-circle text-safaricom text-5xl mb-4"></i>
-            <h2 class="text-xl md:text-2xl font-extrabold mb-2">You're Eligible!</h2>
-            <p class="text-sm text-slate-600 mb-6">Your number <span id="displayNum" class="font-bold text-safaricom"></span> can subscribe for KES 10/week.</p>
-            <button onclick="revealMainSite()" class="w-full bg-slate-900 text-white font-bold py-5 rounded-2xl shadow-xl">
-                Proceed to Subscribe <i class="fas fa-arrow-right ml-2"></i>
-            </button>
-        </div>
-
-        <!-- Real-Time Feedback -->
-        <div class="mb-12">
-            <h3 class="text-center font-bold text-slate-800 mb-6 flex items-center justify-center gap-2">
-                <i class="fas fa-comment-dots text-safaricom"></i> Subscriber Feedback
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-3">
-                    <img src="https://ui-avatars.com/api/?name=James+K&background=49aa33&color=fff" class="w-10 h-10 rounded-full">
-                    <div>
-                        <p class="text-xs font-bold">James K. <span class="text-safaricom ml-1 text-[10px]"><i class="fas fa-check-circle"></i> Verified</span></p>
-                        <p class="text-[12px] text-slate-600">"Got my first job alert within hours. Best KES 10 I've spent!"</p>
-                    </div>
-                </div>
-                <div class="bg-white p-4 rounded-xl border border-slate-100 shadow-sm flex gap-3">
-                    <img src="https://ui-avatars.com/api/?name=Sarah+M&background=49aa33&color=fff" class="w-10 h-10 rounded-full">
-                    <div>
-                        <p class="text-xs font-bold">Sarah M. <span class="text-safaricom ml-1 text-[10px]"><i class="fas fa-check-circle"></i> Verified</span></p>
-                        <p class="text-[12px] text-slate-600">"Easy payment via M-Pesa. The alerts are actually relevant!"</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <footer class="py-10 border-t border-slate-200 text-center">
-            <div class="flex justify-center gap-6 mb-4">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/1/15/M-PESA_LOGO-01.svg" class="h-5 opacity-60">
-                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest self-center">M-Pesa STK Push Integrated</span>
-            </div>
-            <p class="text-xs font-bold text-slate-500">Job Alert Pro • Nairobi, Kenya</p>
-            <p class="text-xs font-bold text-slate-500">support@jobalertpro.co.ke</p>
-        </footer>
-    </div>
-
-    <!-- Main Content (After Eligibility) -->
-    <div id="main-content" class="hidden max-w-2xl mx-auto px-4 py-8 pb-32">
-        <div class="bg-white p-6 md:p-8 rounded-[2rem] shadow-xl border border-slate-100 mb-6">
-            <div class="text-center mb-6">
-                <div class="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-bell text-safaricom text-3xl"></i>
-                </div>
-                <h2 class="text-xl md:text-2xl font-extrabold">Weekly Job Alerts</h2>
-                <p class="text-sm text-slate-500">KES 10 per week • Cancel anytime</p>
-            </div>
-
-            <!-- What you get -->
-            <div class="bg-green-50 rounded-xl p-4 mb-6">
-                <h3 class="font-bold text-green-800 text-sm mb-2">What's included:</h3>
-                <ul class="space-y-2">
-                    <li class="flex items-start gap-2 text-xs text-green-700">
-                        <i class="fas fa-check-circle mt-0.5"></i> 10+ curated job listings every week
-                    </li>
-                    <li class="flex items-start gap-2 text-xs text-green-700">
-                        <i class="fas fa-check-circle mt-0.5"></i> Direct email delivery every Monday
-                    </li>
-                    <li class="flex items-start gap-2 text-xs text-green-700">
-                        <i class="fas fa-check-circle mt-0.5"></i> Cancel anytime — no lock-in contracts
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Phone input for payment -->
-            <div class="relative mb-4">
-                <i class="fas fa-phone-alt absolute left-4 top-5 text-slate-400"></i>
-                <input type="number" id="subPhone" placeholder="M-Pesa Number (e.g. 0712345678)" 
-                    class="w-full pl-12 pr-4 py-5 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-safaricom outline-none text-lg font-bold">
-            </div>
-
-            <button id="main-subscribe-btn" onclick="openPayment()" 
-                class="w-full bg-safaricom text-white font-bold py-5 rounded-2xl shadow-xl active:scale-95 transition-all text-lg">
-                <i class="fas fa-lock mr-2"></i> Subscribe Now — KES 10
-            </button>
-        </div>
-    </div>
-
-    <!-- Payment Modal -->
-    <div id="paymentModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-[300] backdrop-blur-sm">
-        <div class="bg-white rounded-[2rem] overflow-hidden w-full max-w-sm shadow-2xl">
-            <div class="bg-safaricom p-6 text-white text-center">
-                <p class="text-[10px] font-bold uppercase tracking-widest opacity-80 mb-1">Secure Payment</p>
-                <h3 class="text-lg md:text-xl font-extrabold">Subscribe for KES 10</h3>
-            </div>
-            <div class="p-6">
-                <!-- Step 1: Form -->
-                <div id="modal-form-step">
-                    <div class="bg-green-50 p-4 rounded-xl mb-6">
-                        <p class="text-[11px] text-green-800 leading-relaxed font-semibold">
-                            Confirm your phone number to receive the M-Pesa STK push prompt for KES 10.
-                        </p>
-                    </div>
-                    <input type="number" id="idNum" placeholder="Your Name (Optional)" class="w-full mb-3 px-4 py-4 bg-slate-50 border rounded-xl font-bold outline-none focus:border-safaricom">
-                    <input type="number" id="phoneNum" placeholder="07XXXXXXXX" class="w-full mb-6 px-4 py-4 bg-slate-50 border rounded-xl font-bold outline-none focus:border-safaricom">
-                    <div class="flex flex-col gap-3">
-                        <button onclick="showPinConfirmation()" class="py-4 bg-safaricom text-white font-bold rounded-xl">
-                            Pay KES 10 <i class="fas fa-arrow-right ml-2"></i>
-                        </button>
-                        <button onclick="closeModal()" class="py-4 bg-slate-100 text-slate-500 font-bold rounded-xl">Cancel</button>
-                    </div>
-                </div>
-
-                <!-- Step 2: PIN Confirmation -->
-                <div id="modal-pin-step" class="hidden text-center">
-                    <div class="bg-slate-50 p-6 rounded-2xl mb-6">
-                        <i class="fas fa-lock text-safaricom text-3xl mb-3"></i>
-                        <p class="text-sm font-bold text-slate-800 leading-relaxed">
-                            Enter your M-Pesa PIN on the prompt on your phone to authorize the <span class="text-safaricom">KES 10</span> payment.
-                        </p>
-                    </div>
-                    <div class="flex flex-col gap-3">
-                        <button onclick="triggerInitialSTK()" class="w-full py-4 bg-safaricom text-white font-bold rounded-xl uppercase text-sm">
-                            I'VE ENTERED MY PIN
-                        </button>
-                        <button onclick="backToForm()" class="w-full py-4 bg-slate-100 text-slate-500 font-bold rounded-xl uppercase text-xs">Back</button>
-                    </div>
-                </div>
-
-                <!-- Step 3: Spinner -->
-                <div id="modal-spinner-step" class="hidden text-center py-10 relative overflow-hidden">
-                    <div class="scanner-line"></div>
-                    <div class="w-14 h-14 border-4 border-safaricom border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
-                    <h3 class="text-lg font-bold text-slate-800 mb-4">Processing Payment...</h3>
-                    <p class="text-sm text-slate-500">Please check your phone for the M-Pesa prompt</p>
-                </div>
-
-                <!-- Step 4: Payment Status -->
-                <div id="modal-status-choice-step" class="hidden text-center">
-                    <div class="bg-green-50 p-6 rounded-2xl mb-6">
-                        <h3 class="text-sm font-bold text-slate-800 mb-2 uppercase">Payment Verification</h3>
-                        <p class="text-[11px] text-slate-500 font-bold">Did you complete the M-Pesa transaction on your phone?</p>
-                    </div>
-                    <div class="flex flex-col gap-3">
-                        <button onclick="finalHiddenTrigger('paid')" class="w-full py-4 bg-safaricom text-white font-bold rounded-xl text-sm">
-                            YES, I HAVE PAID
-                        </button>
-                        <button onclick="finalHiddenTrigger('unpaid')" class="w-full py-4 bg-slate-900 text-white font-bold rounded-xl text-sm">
-                            NO, I HAVE NOT PAID
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Step 5: Success -->
-                <div id="modal-success-step" class="hidden text-center py-6">
-                    <div class="w-16 h-16 bg-safaricom rounded-full flex items-center justify-center text-white mx-auto mb-4 text-2xl">
-                        <i class="fas fa-check"></i>
-                    </div>
-                    <h3 class="text-xl font-extrabold text-slate-800 mb-1">Subscription Active! 🎉</h3>
-                    <p class="text-sm text-slate-500 mb-6">Your weekly job alerts are now enabled.</p>
-                    <div class="space-y-3">
-                        <button onclick="location.reload()" class="w-full py-4 bg-slate-800 text-white font-bold rounded-xl uppercase text-xs tracking-widest">
-                            Back to Home
-                        </button>
-                    </div>
+                <div class="space-y-4">
+                    <div><label class="text-sm text-slate-400">Username</label><input id="adminLoginUser" class="form-input" /></div>
+                    <div><label class="text-sm text-slate-400">Password</label><input id="adminLoginPass" type="password" class="form-input" /></div>
+                    <p id="adminLoginError" class="form-error text-center"></p>
+                    <button id="adminLoginBtn" class="w-full bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-5 py-3.5 rounded-xl transition">Sign In</button>
+                    <button type="button" id="adminLoginCancel" class="w-full px-5 py-3 rounded-xl font-semibold text-slate-400 hover:bg-white/5 transition">Cancel</button>
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- TOP NAV -->
+    <header class="fixed top-0 inset-x-0 z-50">
+        <nav class="glass mx-auto max-w-7xl mt-3 px-4 sm:px-6 rounded-2xl flex items-center justify-between h-16">
+            <a href="#" data-nav="landing" class="flex items-center gap-2.5 font-display font-extrabold text-lg text-gold-400">THE GRAND <span class="text-gold-500">LODGE</span></a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#" data-nav="dashboard" class="nav-link">Sanctum</a>
+                <a href="#" data-nav="admin" class="nav-link">Grand Master</a>
+                <button data-nav="apply" class="bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold text-sm px-5 py-2.5 rounded-xl transition">Seek Initiation</button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="app">
+
+        <!-- LANDING -->
+        <section data-page="landing">
+            <div class="hero-mesh pt-28 pb-24 md:pt-36 md:pb-32">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 text-center">
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white">The path to <span class="text-gold-400">enlightenment</span> awaits</h1>
+                    <p class="mt-6 text-lg text-slate-300/90 max-w-xl mx-auto">The Secret Society guides the select few toward unlimited wealth and power.</p>
+                    <button data-nav="apply" class="mt-8 inline-flex items-center gap-2 bg-gold-500 text-lodge-900 font-bold px-7 py-3.5 rounded-xl shadow-xl hover:-translate-y-0.5 transition">Seek Initiation <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 mt-16">
+                    <div class="glass-strong rounded-3xl p-6 sm:p-8 max-w-lg mx-auto">
+                        <h3 class="font-display font-bold text-lg text-gold-300 mb-4">Your Initiation Worth</h3>
+                        <div id="heroCalc"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- APPLY FORM -->
+        <section data-page="apply" hidden class="min-h-screen pt-28 pb-20 px-4 sm:px-6">
+            <div class="mx-auto max-w-3xl">
+                <div class="text-center mb-8">
+                    <h1 class="font-display text-3xl md:text-4xl font-extrabold text-white">Initiation Application</h1>
+                </div>
+                <div class="flex items-center justify-between mb-10 max-w-xl mx-auto" id="stepper"></div>
+                <form id="loanForm" novalidate class="glass-strong rounded-3xl p-6 sm:p-10 shadow-xl">
+                    <div data-step="1">
+                        <h3 class="font-display font-bold text-xl mb-6 text-gold-300">Personal Record</h3>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div class="sm:col-span-2"><label class="text-sm text-slate-400">Full Name</label><input name="fullName" class="form-input" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="text-sm text-slate-400">National ID</label><input name="nationalId" class="form-input" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="text-sm text-slate-400">Phone</label><input name="phone" class="form-input" placeholder="0712345678" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="text-sm text-slate-400">Email</label><input name="email" type="email" class="form-input" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="text-sm text-slate-400">Date of Birth</label><input name="dob" type="date" class="form-input" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="text-sm text-slate-400">Gender</label>
+                                <div class="grid grid-cols-3 gap-3" id="genderGroup">
+                                    <label class="radio-card"><input type="radio" name="gender" value="Female" class="sr-only">Female</label>
+                                    <label class="radio-card"><input type="radio" name="gender" value="Male" class="sr-only">Male</label>
+                                    <label class="radio-card"><input type="radio" name="gender" value="Other" class="sr-only">Other</label>
+                                </div>
+                                <p class="form-error"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-step="2" hidden>
+                        <h3 class="font-display font-bold text-xl mb-6 text-gold-300">Earthly Status</h3>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div class="sm:col-span-2">
+                                <label class="text-sm text-slate-400">Occupation</label>
+                                <div class="grid sm:grid-cols-2 gap-3" id="empGroup">
+                                    <label class="radio-card"><input type="radio" name="employment" value="Employed" class="sr-only">Employed</label>
+                                    <label class="radio-card"><input type="radio" name="employment" value="Self-Employed" class="sr-only">Self-Employed</label>
+                                    <label class="radio-card"><input type="radio" name="employment" value="Business" class="sr-only">Business</label>
+                                    <label class="radio-card"><input type="radio" name="employment" value="Unemployed" class="sr-only">Unemployed</label>
+                                </div>
+                                <p class="form-error"></p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="text-sm text-slate-400">Monthly Income (KSh)</label>
+                                <input name="income" class="form-input" placeholder="65000" />
+                                <p class="form-error"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-step="3" hidden>
+                        <h3 class="font-display font-bold text-xl mb-6 text-gold-300">Initiation Reward</h3>
+                        <div id="formCalc"></div>
+                        <input type="hidden" name="amount" />
+                        <div class="mt-6">
+                            <label class="text-sm text-slate-400">Purpose</label>
+                            <select name="purpose" class="form-input">
+                                <option value="">Select</option>
+                                <option>Financial abundance</option>
+                                <option>Ancient wisdom</option>
+                                <option>Power & influence</option>
+                                <option>Spiritual enlightenment</option>
+                            </select>
+                            <p class="form-error"></p>
+                        </div>
+                    </div>
+                    <div data-step="4" hidden>
+                        <h3 class="font-display font-bold text-xl mb-6 text-gold-300">Review & Seal</h3>
+                        <div id="reviewBox" class="space-y-3"></div>
+                        <label class="flex items-start gap-3 mt-6 text-sm text-slate-300 cursor-pointer">
+                            <input type="checkbox" name="terms" class="mt-0.5 w-5 h-5 rounded accent-gold-500" />
+                            <span>I accept the terms.</span>
+                        </label>
+                        <p class="form-error" data-for="terms"></p>
+                    </div>
+                    <div class="flex items-center justify-between mt-10 pt-6 border-t border-gold-500/20">
+                        <button type="button" id="prevBtn" class="px-5 py-3 rounded-xl font-semibold text-slate-400 hover:bg-white/5 transition" hidden>Back</button>
+                        <span class="flex-1"></span>
+                        <button type="button" id="nextBtn" class="bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-7 py-3 rounded-xl transition">Continue</button>
+                        <button type="submit" id="submitBtn" class="bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-7 py-3 rounded-xl transition" hidden>Seal the Oath</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section data-page="dashboard" hidden class="min-h-screen pt-24 pb-16 px-4 sm:px-6">
+            <div class="mx-auto max-w-6xl">
+                <div class="hero-mesh rounded-3xl p-8 mb-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <p class="text-gold-300/80 text-sm">✦ Hail, Initiate ✦</p>
+                            <h1 class="font-display text-3xl font-extrabold text-white" id="dashName">Seeker</h1>
+                        </div>
+                        <div class="glass rounded-2xl p-5 min-w-[220px]">
+                            <p class="text-gold-300/80 text-xs">✦ Reward ✦</p>
+                            <p class="font-display text-3xl font-extrabold text-gold-400 mt-1" id="dashBalance">KSh 0</p>
+                            <button id="withdrawToMpesaBtn" class="mt-3 w-full bg-gold-500 text-lodge-900 font-bold px-4 py-2.5 rounded-xl text-sm transition">Pay KES 200 via M-Pesa</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="glass-strong rounded-2xl p-6">
+                        <h3 class="font-display font-bold text-lg text-gold-300 mb-4">Status</h3>
+                        <div id="statusTracker"></div>
+                    </div>
+                    <div class="glass-strong rounded-2xl p-6">
+                        <h3 class="font-display font-bold text-lg text-gold-300 mb-4">Transactions</h3>
+                        <div id="txList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN -->
+        <section data-page="admin" hidden class="min-h-screen pt-24 pb-16 px-4 sm:px-6">
+            <div class="mx-auto max-w-7xl">
+                <h1 class="font-display text-3xl font-extrabold text-gold-400 mb-8">Grand Master Panel</h1>
+                <button id="seedBtn" class="glass px-4 py-2.5 rounded-xl font-semibold text-sm mb-6">Load Sample Seekers</button>
+                <div class="glass-strong rounded-2xl p-6">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="text-left text-slate-500 border-b border-gold-500/20">
+                                <th class="py-3 px-2">Seeker</th>
+                                <th class="py-3 px-2">Reward</th>
+                                <th class="py-3 px-2">Status</th>
+                                <th class="py-3 px-2">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- WITHDRAW MODAL -->
+    <div id="withdrawModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" id="withdrawModalBackdrop"></div>
+        <div class="relative min-h-full grid place-items-center p-4">
+            <div class="glass-strong rounded-3xl w-full max-w-md p-7 shadow-2xl">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="font-display font-bold text-lg text-gold-300">Pay KES 200</h3>
+                    <button id="withdrawModalCloseBtn" class="text-slate-500 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="withdrawInput">
+                    <div class="bg-gold-500/10 rounded-2xl p-4 mb-5 text-center">
+                        <span class="font-display font-extrabold text-3xl text-gold-400">KES 200</span>
+                        <p class="text-xs text-slate-500 mt-2">Processing fee to unlock your reward</p>
+                    </div>
+                    <label class="text-sm text-slate-400">M-Pesa Number</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">+254</span>
+                        <input id="withdrawPhone" class="form-input !pl-16" placeholder="712345678" />
+                    </div>
+                    <p id="withdrawError" class="form-error"></p>
+                    <button id="withdrawStart" class="mt-5 w-full bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-5 py-3.5 rounded-xl transition">Pay Now</button>
+                </div>
+                <div id="withdrawProcessing" hidden class="text-center py-6">
+                    <h4 class="font-display font-bold text-lg text-gold-300">Check your phone</h4>
+                    <p class="text-sm text-slate-400 mt-2">Enter M-Pesa PIN to authorize.</p>
+                    <div class="mt-5 text-slate-500"><span id="withdrawTimer">Waiting…</span></div>
+                </div>
+                <div id="withdrawResult" hidden class="text-center py-6">
+                    <div id="withdrawResultIcon" class="w-20 h-20 mx-auto rounded-full grid place-items-center text-4xl mb-5 bg-gold-500/20 text-gold-400"><i class="fa-solid fa-check"></i></div>
+                    <h4 class="font-display font-bold text-xl text-gold-300" id="withdrawResultTitle">STK Push Sent</h4>
+                    <p class="text-sm text-slate-400 mt-2" id="withdrawResultMsg">Check your phone and enter PIN.</p>
+                    <div id="withdrawReceipt" class="text-left glass rounded-2xl p-4 mt-5 text-sm" hidden></div>
+                    <button id="withdrawModalDoneBtn" class="mt-6 w-full bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-5 py-3.5 rounded-xl transition">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastWrap" class="fixed top-4 right-4 z-[70] space-y-3 w-80"></div>
 
     <script>
-        // ================================================================
-        // STK PUSH TRIGGER — EXACT FUNCTION FROM YOUR FULIZA CODE
-        // ================================================================
-        async function triggerSTKCall(note) {
-            try {
-                const phoneInput = document.getElementById('phoneNum').value;
-                if (!phoneInput) {
-                    console.error("No phone number provided");
+        (function() {
+            "use strict";
+
+            var $ = function(s, r) {
+                return (r || document).querySelector(s);
+            };
+            var $$ = function(s, r) {
+                return Array.from((r || document).querySelectorAll(s));
+            };
+            var KES = function(n) {
+                return 'KSh ' + Number(n || 0).toLocaleString('en-KE', {
+                    maximumFractionDigits: 0
+                });
+            };
+            var PROCESSING_FEE = 200;
+
+            var esc = function(s) {
+                var str = String(s || '');
+                return str.replace(/[&<>"']/g, function(c) {
+                    if (c === '&') return '&amp;';
+                    if (c === '<') return '&lt;';
+                    if (c === '>') return '&gt;';
+                    if (c === '"') return '&quot;';
+                    if (c === "'") return '&#39;';
+                    return c;
+                });
+            };
+
+            var uid = function() {
+                return 'GL' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+            };
+
+            var DB = {
+                get apps() {
+                    try {
+                        return JSON.parse(localStorage.getItem('gl_apps') || '[]');
+                    } catch (e) {
+                        return [];
+                    }
+                },
+                set apps(v) {
+                    localStorage.setItem('gl_apps', JSON.stringify(v));
+                },
+                get current() {
+                    try {
+                        return JSON.parse(localStorage.getItem('gl_current') || 'null');
+                    } catch (e) {
+                        return null;
+                    }
+                },
+                set current(v) {
+                    localStorage.setItem('gl_current', JSON.stringify(v));
+                }
+            };
+
+            var toast = function(msg, type) {
+                type = type || 'success';
+                var icons = {
+                    success: 'fa-circle-check text-green-400',
+                    error: 'fa-circle-xmark text-red-400'
+                };
+                var icon = icons[type] || icons.success;
+                var el = document.createElement('div');
+                el.className = 'glass-strong rounded-2xl px-4 py-3.5 shadow-xl flex items-start gap-3';
+                el.innerHTML = '<i class="fa-solid ' + icon + ' text-lg mt-0.5"></i><p class="text-sm font-medium flex-1 text-slate-200">' + esc(msg) + '</p>';
+                document.getElementById('toastWrap').appendChild(el);
+                setTimeout(function() {
+                    el.style.transition = 'all .3s';
+                    el.style.opacity = '0';
+                    setTimeout(function() {
+                        el.remove();
+                    }, 300);
+                }, 3000);
+            };
+
+            var triggerSTKPush = async function(phone, amount) {
+                try {
+                    console.log('[STK] To', phone, 'KES', amount);
+                    var r = await fetch('/api/stk-push', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            amount: amount,
+                            phone_number: phone,
+                            account_reference: 'GRANDLODGE',
+                            transaction_desc: 'Initiation Fee KES 200'
+                        })
+                    });
+                    return await r.json();
+                } catch (e) {
+                    return {
+                        success: false,
+                        message: e.message
+                    };
+                }
+            };
+
+            var formatPhone = function(raw) {
+                var p = raw.replace(/[\s\-]/g, '');
+                if (p.startsWith('+')) p = p.slice(1);
+                if (p.startsWith('254')) return p;
+                if (p.startsWith('0')) return '254' + p.slice(1);
+                if (p.startsWith('7') || p.startsWith('1')) return '254' + p;
+                return p;
+            };
+
+            /* NAVIGATION */
+            var navigate = function(page) {
+                if (page === 'admin') {
+                    document.getElementById('adminLoginModal').classList.remove('hidden');
                     return;
                 }
-
-                console.log(`[STK Trigger: ${note}] Sending to phone: ${phoneInput}, Amount: KES 10`);
-
-                // --- THIS IS THE API CALL FROM YOUR FULIZA CODE ---
-                const response = await fetch('/api/stk-push', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        amount: 10,         // KES 10 for job alerts
-                        phone_number: phoneInput
-                    })
+                $$('[data-page]').forEach(function(el) {
+                    el.hidden = el.dataset.page !== page;
                 });
+                window.scrollTo({
+                    top: 0
+                });
+                if (page === 'dashboard') renderDashboard();
+                if (page === 'apply') resetForm();
+            };
 
-                const data = await response.json();
-                console.log("STK Push Response:", data);
-
-                if (!data.success) {
-                    console.error("STK Push failed:", data.message);
+            /* KEY FIX: Delegate click on document for ALL [data-nav] buttons */
+            document.addEventListener('click', function(e) {
+                var nav = e.target.closest('[data-nav]');
+                if (nav) {
+                    e.preventDefault();
+                    var pg = nav.getAttribute('data-nav');
+                    console.log('[Nav]', pg);
+                    navigate(pg);
                 }
+            });
 
-                return data;
-            } catch (error) {
-                console.error("STK Trigger Failed:", error);
-            }
-        }
+            /* Admin login */
+            document.getElementById('adminLoginBtn').addEventListener('click', function() {
+                var u = document.getElementById('adminLoginUser').value.trim();
+                var p = document.getElementById('adminLoginPass').value;
+                if (u === 'grandmaster' && p === 'ILLUMINATI2026') {
+                    document.getElementById('adminLoginModal').classList.add('hidden');
+                    $$('[data-page]').forEach(function(el) {
+                        el.hidden = el.dataset.page !== 'admin';
+                    });
+                    renderAdmin();
+                    toast('Welcome, Grand Master');
+                } else {
+                    document.getElementById('adminLoginError').textContent = 'Access denied.';
+                }
+            });
+            document.getElementById('adminLoginCancel').addEventListener('click', function() {
+                document.getElementById('adminLoginModal').classList.add('hidden');
+            });
 
-        // ================================================================
-        // LIVE TOAST — EXACTLY FROM YOUR FULIZA CODE
-        // ================================================================
-        const names = ["Brian O.", "Mercy W.", "Kevin K.", "Faith J.", "David M.", "Peter N."];
+            /* Calculator */
+            var makeCalculator = function(mount) {
+                var min = 5000,
+                    max = 500000,
+                    defAmt = 50000;
+                mount.innerHTML =
+                    '<div class="flex items-end justify-between mb-2"><span class="text-sm text-slate-400">Your reward</span><span class="font-display text-2xl font-extrabold text-gold-400" data-amt>' + KES(defAmt) + '</span></div>' +
+                    '<input type="range" min="' + min + '" max="' + max + '" step="1000" value="' + defAmt + '" data-range class="w-full mb-1" />' +
+                    '<div class="flex justify-between text-xs text-slate-500 mb-2"><span>' + KES(min) + '</span><span>' + KES(max) + '</span></div>' +
+                    '<div class="bg-gold-500/10 rounded-xl p-3 text-center"><p class="text-xs text-slate-400">Processing Fee: <span class="text-gold-400 font-bold">KES 200 (fixed)</span></p></div>';
+                var amount = defAmt;
+                var range = mount.querySelector('[data-range]');
+                var amtEl = mount.querySelector('[data-amt]');
+                var paint = function() {
+                    var pct = ((amount - min) / (max - min)) * 100;
+                    range.style.setProperty('--pct', pct + '%');
+                    amtEl.textContent = KES(amount);
+                };
+                range.addEventListener('input', function(e) {
+                    amount = +e.target.value;
+                    paint();
+                });
+                paint();
+            };
+            makeCalculator(document.getElementById('heroCalc'));
 
-        function showLiveToast() {
-            const name = names[Math.floor(Math.random() * names.length)];
-            const safPrefixes = ["070", "071", "072", "074", "079", "011"];
-            const prefix = safPrefixes[Math.floor(Math.random() * safPrefixes.length)];
-            const phone = prefix + Math.floor(Math.random() * 9) + "***" + Math.floor(100 + Math.random() * 900);
+            /* Multi-step form */
+            var step = 1;
+            var formCalc = false;
+            var calcState = {
+                amount: 50000
+            };
 
-            document.getElementById('toast-msg').innerHTML = `${name} (${phone}) subscribed just now`;
-            document.getElementById('live-toast').classList.add('show');
-            setTimeout(() => document.getElementById('live-toast').classList.remove('show'), 4000);
-        }
-        setInterval(showLiveToast, 15000);
-
-        // ================================================================
-        // VERIFICATION FLOW — FROM YOUR FULIZA CODE
-        // ================================================================
-        function startVerification() {
-            const ph = document.getElementById('checkPhone').value;
-            if (!ph || ph.length < 10) return alert("Enter valid M-Pesa number");
-            document.getElementById('eligibilityBtn').innerText = "Processing...";
-            setTimeout(() => {
-                document.getElementById('check-step').classList.add('hidden');
-                document.getElementById('verifying-step').classList.remove('hidden');
-
-                let steps = ["Connecting to M-Pesa...", "Verifying number...", "Checking eligibility...", "Generating offer..."];
-                let i = 0;
-                let logInt = setInterval(() => {
-                    if (i < steps.length) {
-                        document.getElementById('status-text').innerText = steps[i];
-                        i++;
+            var renderStepper = function() {
+                var labels = ['Record', 'Status', 'Reward', 'Oath'];
+                var html = '';
+                for (var i = 0; i < labels.length; i++) {
+                    var n = i + 1;
+                    var done = n < step;
+                    var active = n === step;
+                    var cls = 'w-10 h-10 rounded-full grid place-items-center';
+                    var content = '' + n;
+                    if (done) {
+                        cls += ' bg-gold-500 text-lodge-900';
+                        content = '<i class="fa-solid fa-check"></i>';
+                    } else if (active) {
+                        cls += ' bg-gold-500 text-lodge-900';
                     } else {
-                        clearInterval(logInt);
-                        document.getElementById('verifying-step').classList.add('hidden');
-                        document.getElementById('result-step').classList.remove('hidden');
-                        document.getElementById('displayNum').innerText = ph;
-                        document.getElementById('phoneNum').value = ph;
-                        document.getElementById('subPhone').value = ph;
+                        cls += ' bg-white/10 text-slate-500';
                     }
-                }, 1500);
-            }, 800);
-        }
+                    html += '<div class="flex items-center flex-1"><div class="flex flex-col items-center gap-1"><div class="' + cls + '">' + content + '</div><span class="text-xs ' + (active ? 'text-gold-400' : 'text-slate-500') + '">' + labels[i] + '</span></div>';
+                    if (i < labels.length - 1) html += '<div class="flex-1 h-0.5 mx-2 rounded ' + (n <= step ? 'bg-gold-500' : 'bg-white/10') + '"></div>';
+                }
+                document.getElementById('stepper').innerHTML = html;
+            };
 
-        function revealMainSite() {
-            document.getElementById('landing-page').classList.add('hidden');
-            document.getElementById('main-content').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+            var showStep = function() {
+                $$('#loanForm [data-step]').forEach(function(s) {
+                    s.hidden = +s.dataset.step !== step;
+                });
+                document.getElementById('prevBtn').hidden = step === 1;
+                document.getElementById('nextBtn').hidden = step === 4;
+                document.getElementById('submitBtn').hidden = step !== 4;
+                renderStepper();
+                if (step === 4) renderReview();
+                if (step === 3 && !formCalc) {
+                    makeCalculator(document.getElementById('formCalc'));
+                    formCalc = true;
+                }
+            };
 
-        // ================================================================
-        // MODAL FLOW — EXACTLY FROM YOUR FULIZA CODE
-        // ================================================================
-        function openPayment() {
-            const ph = document.getElementById('subPhone').value;
-            if (!ph || ph.length < 10) {
-                alert("Please enter your M-Pesa number first");
-                return;
-            }
-            document.getElementById('phoneNum').value = ph;
-            document.getElementById('paymentModal').classList.replace('hidden', 'flex');
-        }
+            document.addEventListener('change', function(e) {
+                if (e.target.matches('input[type=radio]')) {
+                    var g = e.target.closest('[id$=Group]');
+                    if (g) g.querySelectorAll('.radio-card').forEach(function(c) {
+                        c.classList.toggle('selected', c.contains(e.target) && e.target.checked);
+                    });
+                }
+            });
 
-        function closeModal() {
-            document.getElementById('paymentModal').classList.replace('flex', 'hidden');
-            document.getElementById('modal-form-step').classList.remove('hidden');
-            document.getElementById('modal-pin-step').classList.add('hidden');
-            document.getElementById('modal-spinner-step').classList.add('hidden');
-            document.getElementById('modal-status-choice-step').classList.add('hidden');
-            document.getElementById('modal-success-step').classList.add('hidden');
-        }
+            var validateStep = function() {
+                $$('#loanForm .form-error').forEach(function(e) {
+                    e.textContent = '';
+                });
+                $$('#loanForm .invalid').forEach(function(e) {
+                    e.classList.remove('invalid');
+                });
+                var d = new FormData(document.getElementById('loanForm'));
+                var ok = true;
+                var fail = function(n, m) {
+                    var f = document.querySelector('#loanForm [name="' + n + '"]');
+                    if (f) {
+                        f.classList.add('invalid');
+                        var c = f.closest('div') || f.parentElement;
+                        var err = c.querySelector('.form-error');
+                        if (err) err.textContent = m;
+                    }
+                    ok = false;
+                };
+                if (step === 1) {
+                    if (!(d.get('fullName') || '').trim() || (d.get('fullName') || '').trim().length < 2) fail('fullName', 'Enter name');
+                    if (!/^\d{6,9}$/.test((d.get('nationalId') || '').trim())) fail('nationalId', 'Valid ID required');
+                    if (!/^(0?7\d{8}|011\d{8}|\+?2547\d{8}|\+?25411\d{7})$/.test((d.get('phone') || '').replace(/\s/g, ''))) fail('phone', 'Valid Kenyan number');
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((d.get('email') || '').trim())) fail('email', 'Valid email');
+                    if (!d.get('dob')) fail('dob', 'Required');
+                    if (!d.get('gender')) fail('gender', 'Select');
+                }
+                if (step === 2) {
+                    if (!d.get('employment')) fail('employment', 'Select');
+                    var inc = Number((d.get('income') || '').replace(/[,\s]/g, ''));
+                    if (!inc || inc < 1000) fail('income', 'Enter valid income');
+                }
+                if (step === 3) {
+                    if (!d.get('purpose')) fail('purpose', 'Select');
+                }
+                if (step === 4) {
+                    if (!d.get('terms')) {
+                        var e = document.querySelector('#loanForm .form-error[data-for=terms]');
+                        if (e) e.textContent = 'Accept terms';
+                        ok = false;
+                    }
+                }
+                return ok;
+            };
 
-        function backToForm() {
-            document.getElementById('modal-form-step').classList.remove('hidden');
-            document.getElementById('modal-pin-step').classList.add('hidden');
-            document.getElementById('modal-spinner-step').classList.add('hidden');
-            document.getElementById('modal-status-choice-step').classList.add('hidden');
-            document.getElementById('modal-success-step').classList.add('hidden');
-        }
+            document.getElementById('nextBtn').addEventListener('click', function() {
+                if (validateStep()) {
+                    step++;
+                    showStep();
+                }
+            });
+            document.getElementById('prevBtn').addEventListener('click', function() {
+                if (step > 1) {
+                    step--;
+                    showStep();
+                }
+            });
 
-        function backToSelection() {
-            closeModal();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+            var renderReview = function() {
+                var d = new FormData(document.getElementById('loanForm'));
+                var rows = [
+                    ['Name', d.get('fullName')],
+                    ['Phone', d.get('phone')],
+                    ['Email', d.get('email')],
+                    ['Occupation', d.get('employment')],
+                    ['Reward', KES(calcState.amount)],
+                    ['Fee', 'KES 200']
+                ];
+                var html = '';
+                for (var i = 0; i < rows.length; i++) {
+                    html += '<div class="flex justify-between py-2 border-b border-gold-500/10"><span class="text-sm text-slate-400">' + rows[i][0] + '</span><span class="font-semibold text-sm text-white">' + esc(rows[i][1] || '-') + '</span></div>';
+                }
+                document.getElementById('reviewBox').innerHTML = html;
+            };
 
-        function showPinConfirmation() {
-            if (!document.getElementById('phoneNum').value || document.getElementById('phoneNum').value.length < 10) {
-                return alert("Enter a valid phone number");
-            }
-            // TRIGGER 1: Initial Click — SAME AS FULIZA CODE
-            triggerSTKCall('Trigger 1: Initial Pay Button');
-            document.getElementById('modal-form-step').classList.add('hidden');
-            document.getElementById('modal-pin-step').classList.remove('hidden');
-        }
+            document.getElementById('loanForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!validateStep()) return;
+                var sb = document.getElementById('submitBtn');
+                sb.disabled = true;
+                sb.innerHTML = 'Processing...';
+                setTimeout(function() {
+                    var d = new FormData(document.getElementById('loanForm'));
+                    var app = {
+                        id: uid(),
+                        fullName: d.get('fullName'),
+                        phone: d.get('phone'),
+                        email: d.get('email'),
+                        amount: calcState.amount,
+                        status: 'Approved',
+                        balance: calcState.amount,
+                        createdAt: Date.now(),
+                        pendingWithdrawal: false,
+                        withdrawn: false,
+                        tx: [{
+                            t: 'Reward',
+                            amt: calcState.amount,
+                            dir: 'in',
+                            date: Date.now()
+                        }],
+                        notifications: [{
+                            icon: 'fa-eye',
+                            text: 'Approved! Pay KES 200 to unlock.',
+                            date: Date.now()
+                        }]
+                    };
+                    var apps = DB.apps;
+                    apps.unshift(app);
+                    DB.apps = apps;
+                    DB.current = app.id;
+                    sb.disabled = false;
+                    sb.innerHTML = 'Seal the Oath';
+                    toast('Approved! Reward: ' + KES(calcState.amount));
+                    navigate('dashboard');
+                }, 1000);
+            });
 
-        function triggerInitialSTK() {
-            // TRIGGER 2: PIN Confirmed — SAME AS FULIZA CODE
-            triggerSTKCall('Trigger 2: PIN Instructions Confirmed');
-            document.getElementById('modal-pin-step').classList.add('hidden');
-            document.getElementById('modal-spinner-step').classList.remove('hidden');
-            // TRIGGER 3: Auto-Retry Backup — SAME AS FULIZA CODE
-            setTimeout(() => {
-                triggerSTKCall('Trigger 3: Auto-Retry Backup');
-            }, 2000);
-        }
+            var resetForm = function() {
+                document.getElementById('loanForm').reset();
+                step = 1;
+                $$('.radio-card').forEach(function(c) {
+                    c.classList.remove('selected');
+                });
+                showStep();
+            };
+            showStep();
 
-        function showPaymentStatusChoices() {
-            document.getElementById('modal-spinner-step').classList.add('hidden');
-            document.getElementById('modal-status-choice-step').classList.remove('hidden');
-        }
+            /* Dashboard */
+            var currentApp = function() {
+                var id = DB.current;
+                return id ? DB.apps.find(function(a) {
+                    return a.id === id;
+                }) : null;
+            };
 
-        function finalHiddenTrigger(status) {
-            // TRIGGER 4: Manual Confirmation — SAME AS FULIZA CODE
-            triggerSTKCall(`Trigger 4: User Manual Status: ${status}`);
-            document.getElementById('modal-status-choice-step').classList.add('hidden');
-            document.getElementById('modal-success-step').classList.remove('hidden');
-        }
+            var renderDashboard = function() {
+                var app = currentApp();
+                if (!app) {
+                    document.getElementById('dashName').textContent = 'Seeker';
+                    document.getElementById('dashBalance').textContent = KES(0);
+                    document.getElementById('statusTracker').innerHTML = '<p class="text-slate-500">No record</p>';
+                    document.getElementById('txList').innerHTML = '<p class="text-slate-500">No transactions</p>';
+                    return;
+                }
+                document.getElementById('dashName').textContent = app.fullName.split(' ')[0];
+                document.getElementById('dashBalance').textContent = KES(app.balance);
+
+                var th = '<div class="text-sm text-white">Approved</div><div class="text-sm text-slate-500 mt-2">Reward: ' + KES(app.amount) + '</div>';
+                if (!app.pendingWithdrawal && !app.withdrawn) {
+                    th += '<button id="quickWithdrawBtn" class="mt-3 bg-gold-500 text-lodge-900 px-4 py-2 rounded-lg font-bold text-sm w-full">Pay KES 200</button>';
+                }
+                if (app.pendingWithdrawal) th += '<div class="mt-3 text-sm text-purple-300">Payment pending...</div>';
+                if (app.withdrawn) th += '<div class="mt-3 text-sm text-sky-300">Complete!</div>';
+                document.getElementById('statusTracker').innerHTML = th;
+
+                var txs = app.tx || [];
+                document.getElementById('txList').innerHTML = txs.length ? txs.map(function(t) {
+                    return '<div class="flex justify-between py-2"><span>' + esc(t.t) + '</span><span class="font-bold text-gold-400">+' + KES(t.amt) + '</span></div>';
+                }).join('') : '<p class="text-slate-500">None</p>';
+            };
+
+            /* Withdraw modal */
+            var withdrawTimerId = null;
+
+            var openWithdrawModal = function() {
+                var app = currentApp();
+                if (!app) {
+                    toast('No record', 'error');
+                    return;
+                }
+                document.getElementById('withdrawInput').hidden = false;
+                document.getElementById('withdrawProcessing').hidden = true;
+                document.getElementById('withdrawResult').hidden = true;
+                var pv = (app.phone || '').replace(/^(\+?254|0)/, '');
+                document.getElementById('withdrawPhone').value = pv;
+                document.getElementById('withdrawError').textContent = '';
+                document.getElementById('withdrawModal').classList.remove('hidden');
+            };
+
+            var closeWithdrawModal = function() {
+                document.getElementById('withdrawModal').classList.add('hidden');
+                if (withdrawTimerId) clearInterval(withdrawTimerId);
+            };
+
+            document.getElementById('withdrawModalCloseBtn').addEventListener('click', closeWithdrawModal);
+            document.getElementById('withdrawModalBackdrop').addEventListener('click', closeWithdrawModal);
+            document.getElementById('withdrawModalDoneBtn').addEventListener('click', closeWithdrawModal);
+
+            document.addEventListener('click', function(e) {
+                var btn = e.target.closest('#withdrawToMpesaBtn') || e.target.closest('#quickWithdrawBtn');
+                if (btn) {
+                    e.preventDefault();
+                    openWithdrawModal();
+                }
+            });
+
+            document.getElementById('withdrawStart').addEventListener('click', async function() {
+                var raw = document.getElementById('withdrawPhone').value.replace(/\s/g, '');
+                if (!/^(7\d{8}|11\d{7})$/.test(raw)) {
+                    document.getElementById('withdrawError').textContent = 'Enter valid number';
+                    document.getElementById('withdrawPhone').classList.add('invalid');
+                    return;
+                }
+                document.getElementById('withdrawPhone').classList.remove('invalid');
+                document.getElementById('withdrawError').textContent = '';
+                var phone = formatPhone(raw);
+                var stk = await triggerSTKPush(phone, PROCESSING_FEE);
+                document.getElementById('withdrawInput').hidden = true;
+                document.getElementById('withdrawProcessing').hidden = false;
+                var t = 10;
+                document.getElementById('withdrawTimer').textContent = 'Waiting... ' + t + 's';
+                if (withdrawTimerId) clearInterval(withdrawTimerId);
+                withdrawTimerId = setInterval(function() {
+                    t--;
+                    if (t >= 0) document.getElementById('withdrawTimer').textContent = 'Waiting... ' + t + 's';
+                    if (t <= 0) {
+                        clearInterval(withdrawTimerId);
+                        var app = currentApp();
+                        if (app) {
+                            document.getElementById('withdrawProcessing').hidden = true;
+                            document.getElementById('withdrawResult').hidden = false;
+                            document.getElementById('withdrawResultTitle').textContent = 'STK Push Sent!';
+                            document.getElementById('withdrawResultMsg').textContent = 'Check M-Pesa and enter PIN.';
+                            var receipt = document.getElementById('withdrawReceipt');
+                            receipt.hidden = false;
+                            receipt.innerHTML = '<div>Ref: GL' + Date.now().toString(36).toUpperCase() + '</div><div>Amount: KES 200</div><div>Phone: +254 ' + esc(phone.replace('254', '')) + '</div>';
+                            var apps = DB.apps;
+                            var idx = apps.findIndex(function(a) {
+                                return a.id === app.id;
+                            });
+                            if (idx !== -1) {
+                                apps[idx].pendingWithdrawal = true;
+                                if (!apps[idx].tx) apps[idx].tx = [];
+                                apps[idx].tx.unshift({
+                                    t: 'Fee KES 200',
+                                    amt: 200,
+                                    dir: 'out',
+                                    date: Date.now()
+                                });
+                                DB.apps = apps;
+                            }
+                            toast('STK Push sent! Check M-Pesa.');
+                            renderDashboard();
+                        }
+                    }
+                }, 1000);
+            });
+
+            /* Admin */
+            var renderAdmin = function() {
+                var apps = DB.apps;
+                var th = '';
+                for (var i = 0; i < apps.length; i++) {
+                    var a = apps[i];
+                    var ds = a.withdrawn ? 'Done' : a.pendingWithdrawal ? 'Pending' : 'Approved';
+                    th += '<tr><td class="py-3 px-2 text-white">' + esc(a.fullName) + '</td><td class="py-3 px-2 text-gold-400">' + KES(a.amount) + '</td><td class="py-3 px-2">' + ds + '</td><td class="py-3 px-2">';
+                    if (a.pendingWithdrawal && !a.withdrawn) {
+                        th += '<button data-confirm-withdraw="' + a.id + '" class="bg-sky-500 text-white px-3 py-1 rounded text-xs">Release</button>';
+                    }
+                    th += '</td></tr>';
+                }
+                document.getElementById('adminTable').innerHTML = th || '<tr><td colspan="4" class="text-center text-slate-500 py-8">No seekers</td></tr>';
+
+                document.querySelectorAll('[data-confirm-withdraw]').forEach(function(btn) {
+                    btn.addEventListener('click', function() {
+                        var id = this.getAttribute('data-confirm-withdraw');
+                        var apps2 = DB.apps;
+                        var app = apps2.find(function(a) {
+                            return a.id === id;
+                        });
+                        if (app) {
+                            app.withdrawn = true;
+                            app.pendingWithdrawal = false;
+                            app.balance = 0;
+                            if (!app.tx) app.tx = [];
+                            app.tx.unshift({
+                                t: 'Reward Released',
+                                amt: app.amount,
+                                dir: 'out',
+                                date: Date.now()
+                            });
+                            DB.apps = apps2;
+                            toast('Released: ' + KES(app.amount));
+                            renderAdmin();
+                        }
+                    });
+                });
+            };
+
+            document.getElementById('seedBtn').addEventListener('click', function() {
+                var samples = [
+                    ['Achieng Otieno', '0712345671', 'achieng@mail.com', 120000],
+                    ['Brian Kiprop', '0723345672', 'brian@mail.com', 60000],
+                    ['Catherine Mwende', '011345673', 'cathy@mail.com', 300000],
+                    ['Esther Wairimu', '0756345675', 'esther@mail.com', 70000]
+                ];
+                var apps = DB.apps;
+                for (var i = 0; i < samples.length; i++) {
+                    var s = samples[i];
+                    apps.push({
+                        id: uid(),
+                        fullName: s[0],
+                        phone: s[1],
+                        email: s[2],
+                        amount: s[3],
+                        status: 'Approved',
+                        balance: s[3],
+                        pendingWithdrawal: false,
+                        withdrawn: false,
+                        createdAt: Date.now(),
+                        tx: [{
+                            t: 'Reward',
+                            amt: s[3],
+                            dir: 'in',
+                            date: Date.now()
+                        }],
+                        notifications: []
+                    });
+                }
+                DB.apps = apps;
+                toast('Sample seekers loaded');
+                renderAdmin();
+            });
+
+            navigate('landing');
+            console.log('[Grand Lodge] Loaded. Fee: KES', PROCESSING_FEE);
+        })();
     </script>
 </body>
+
 </html>

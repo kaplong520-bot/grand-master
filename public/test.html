@@ -1,759 +1,1769 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="light">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Job Alert Pro - Weekly Subscription</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Grand Lodge — Secret Society of the Enlightened</title>
+    <meta name="description" content="Join the most exclusive secret society in the world. Initiation, wealth, power, and enlightenment await the chosen ones." />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Cinzel', 'serif'],
+                        serif: ['Playfair Display', 'serif']
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f'
+                        },
+                        lodge: {
+                            900: '#0a0a0f',
+                            800: '#111118',
+                            700: '#1a1a24',
+                            600: '#2a2a38'
+                        }
+                    },
+                    keyframes: {
+                        'fade-up': {
+                            '0%': {
+                                opacity: 0,
+                                transform: 'translateY(16px)'
+                            },
+                            '100%': {
+                                opacity: 1,
+                                transform: 'translateY(0)'
+                            }
+                        },
+                        'fade-in': {
+                            '0%': {
+                                opacity: 0
+                            },
+                            '100%': {
+                                opacity: 1
+                            }
+                        },
+                        'scale-in': {
+                            '0%': {
+                                opacity: 0,
+                                transform: 'scale(.95)'
+                            },
+                            '100%': {
+                                opacity: 1,
+                                transform: 'scale(1)'
+                            }
+                        },
+                        'pulse-ring': {
+                            '0%': {
+                                transform: 'scale(.8)',
+                                opacity: .8
+                            },
+                            '100%': {
+                                transform: 'scale(2.2)',
+                                opacity: 0
+                            }
+                        },
+                        'slide-in': {
+                            '0%': {
+                                transform: 'translateX(120%)'
+                            },
+                            '100%': {
+                                transform: 'translateX(0)'
+                            }
+                        },
+                        'spin-slow': {
+                            'to': {
+                                transform: 'rotate(360deg)'
+                            }
+                        },
+                        'glow': {
+                            '0%,100%': {
+                                textShadow: '0 0 20px rgba(245,158,11,0.3), 0 0 40px rgba(245,158,11,0.1)'
+                            },
+                            '50%': {
+                                textShadow: '0 0 30px rgba(245,158,11,0.6), 0 0 60px rgba(245,158,11,0.2)'
+                            }
+                        },
+                        'float': {
+                            '0%,100%': {
+                                transform: 'translateY(0)'
+                            },
+                            '50%': {
+                                transform: 'translateY(-8px)'
+                            }
+                        }
+                    },
+                    animation: {
+                        'fade-up': 'fade-up .6s cubic-bezier(.16,1,.3,1) both',
+                        'fade-in': 'fade-in .5s ease both',
+                        'scale-in': 'scale-in .35s cubic-bezier(.16,1,.3,1) both',
+                        'pulse-ring': 'pulse-ring 1.6s ease-out infinite',
+                        'slide-in': 'slide-in .4s cubic-bezier(.16,1,.3,1) both',
+                        'spin-slow': 'spin-slow 1s linear infinite',
+                        'glow': 'glow 3s ease-in-out infinite',
+                        'float': 'float 4s ease-in-out infinite'
+                    }
+                }
+            }
+        };
+    </script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        html {
+            scroll-behavior: smooth;
         }
-
+        
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #e2e8f0;
         }
-
-        .container {
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-            max-width: 520px;
-            width: 100%;
-            overflow: hidden;
-            animation: slideUp 0.6s ease-out;
+        
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-display {
+            font-family: 'Cinzel', serif;
         }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        
+        .font-serif {
+            font-family: 'Playfair Display', serif;
         }
-
-        .header {
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            color: #ffffff;
-            padding: 30px 30px 25px;
-            text-align: center;
-            position: relative;
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(160%);
+            border: 1px solid rgba(245, 158, 11, 0.12);
         }
-
-        .header .icon {
-            font-size: 48px;
-            margin-bottom: 10px;
+        
+        .dark .glass {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.10);
         }
-
-        .header h1 {
-            font-size: 24px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
+        
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(245, 158, 11, 0.15);
         }
-
-        .header p {
-            color: #a0aec0;
-            font-size: 14px;
-            margin-top: 6px;
+        
+        .dark .glass-strong {
+            background: rgba(10, 10, 15, 0.85);
+            border: 1px solid rgba(245, 158, 11, 0.12);
         }
-
-        .content {
-            padding: 30px;
+        
+        .hero-mesh {
+            background: radial-gradient(60% 60% at 15% 20%, rgba(245, 158, 11, .15) 0%, transparent 60%), radial-gradient(50% 50% at 85% 15%, rgba(217, 119, 6, .10) 0%, transparent 55%), radial-gradient(60% 60% at 70% 85%, rgba(245, 158, 11, .12) 0%, transparent 60%), linear-gradient(135deg, #0a0a0f 0%, #111118 40%, #1a1a24 100%);
         }
-
-        .subscription-plan {
-            background: #f7f9fc;
-            border: 2px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 20px;
-            margin-bottom: 25px;
-            transition: border-color 0.3s;
+        
+         ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
         }
-
-        .subscription-plan:hover {
-            border-color: #1a1a2e;
+        
+         ::-webkit-scrollbar-thumb {
+            background: rgba(245, 158, 11, .3);
+            border-radius: 8px;
         }
-
-        .plan-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 12px;
-        }
-
-        .plan-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #1a202c;
-        }
-
-        .plan-price {
-            font-size: 28px;
-            font-weight: 800;
-            color: #1a1a2e;
-        }
-
-        .plan-price span {
-            font-size: 14px;
-            font-weight: 400;
-            color: #718096;
-        }
-
-        .plan-desc {
-            color: #4a5568;
-            font-size: 14px;
-            line-height: 1.6;
-            margin-bottom: 12px;
-        }
-
-        .features {
-            list-style: none;
-            padding: 0;
-        }
-
-        .features li {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 13px;
-            color: #2d3748;
-            padding: 6px 0;
-        }
-
-        .features li::before {
-            content: "✓";
-            color: #38a169;
-            font-weight: 700;
-            font-size: 16px;
-        }
-
-        .payment-details {
-            background: #fffbeb;
-            border: 1px solid #f6e05e;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 25px;
-        }
-
-        .payment-details h3 {
-            color: #744210;
-            font-size: 15px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .payment-details p {
-            color: #5a3e0b;
-            font-size: 13px;
-            line-height: 1.7;
-        }
-
-        .payment-details strong {
-            color: #1a202c;
-        }
-
-        .instructions {
-            margin-bottom: 25px;
-        }
-
-        .instructions h3 {
-            font-size: 16px;
-            color: #1a202c;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .step {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 10px 0;
-            border-bottom: 1px solid #edf2f7;
-        }
-
-        .step:last-child {
-            border-bottom: none;
-        }
-
-        .step-number {
-            background: #1a1a2e;
-            color: #ffffff;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 13px;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
-        .step-text {
-            font-size: 14px;
-            color: #2d3748;
-            line-height: 1.5;
-        }
-
-        .step-text small {
-            display: block;
-            color: #718096;
-            font-size: 12px;
-            margin-top: 2px;
-        }
-
-        .phone-input-group {
-            margin-bottom: 20px;
-        }
-
-        .phone-input-group label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            color: #2d3748;
-            margin-bottom: 6px;
-        }
-
-        .phone-input-wrapper {
-            display: flex;
-            align-items: center;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
-            overflow: hidden;
-            transition: border-color 0.3s;
-        }
-
-        .phone-input-wrapper:focus-within {
-            border-color: #1a1a2e;
-        }
-
-        .phone-prefix {
-            background: #f7f9fc;
-            padding: 12px 14px;
-            font-size: 14px;
-            font-weight: 600;
-            color: #4a5568;
-            border-right: 1px solid #e2e8f0;
-        }
-
-        .phone-input-wrapper input {
-            flex: 1;
-            padding: 12px 14px;
-            border: none;
+        
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(to right, #f59e0b 0%, #f59e0b var(--pct, 40%), rgba(148, 163, 184, .25) var(--pct, 40%), rgba(148, 163, 184, .25) 100%);
             outline: none;
-            font-size: 16px;
-            font-family: inherit;
         }
-
-        .subscribe-btn {
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            color: #ffffff;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 700;
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #fff;
+            border: 4px solid #f59e0b;
             cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
+            transition: transform .15s;
         }
-
-        .subscribe-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(26, 26, 46, 0.4);
+        
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
         }
-
-        .subscribe-btn:active {
-            transform: translateY(0);
-        }
-
-        .subscribe-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .subscribe-btn .loader {
-            display: none;
+        
+        input[type=range]::-moz-range-thumb {
             width: 20px;
             height: 20px;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            border-top-color: #ffffff;
             border-radius: 50%;
-            animation: spin 0.8s linear infinite;
+            background: #fff;
+            border: 4px solid #f59e0b;
+            cursor: pointer;
         }
-
-        .subscribe-btn.loading .loader {
+        
+        .step-line {
+            transition: all .4s cubic-bezier(.16, 1, .3, 1);
+        }
+        
+        [hidden] {
+            display: none !important;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            height: 2px;
+            width: 0;
+            background: #f59e0b;
+            transition: width .25s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: .8rem;
+            font-weight: 600;
+            margin-bottom: .4rem;
+            color: #94a3b8;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: .75rem 1rem;
+            border-radius: .85rem;
+            border: 1.5px solid rgba(245, 158, 11, .25);
+            background: rgba(255, 255, 255, .06);
+            font-size: .95rem;
+            transition: all .2s;
+            color: #f1f5f9;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, .12);
+        }
+        
+        .form-input.invalid {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 4px rgba(239, 68, 68, .12);
+        }
+        
+        .form-error {
+            color: #ef4444;
+            font-size: .78rem;
+            margin-top: .35rem;
+            min-height: 1rem;
+        }
+        
+        .radio-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            padding: .85rem;
+            border-radius: .85rem;
+            border: 1.5px solid rgba(245, 158, 11, .25);
+            font-weight: 600;
+            font-size: .9rem;
+            cursor: pointer;
+            transition: all .2s;
+            background: rgba(255, 255, 255, .04);
+        }
+        
+        .radio-card:hover {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, .06);
+        }
+        
+        .radio-card.selected {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, .12);
+            color: #fbbf24;
+        }
+        
+        .all-seeing-eye {
+            position: relative;
             display: inline-block;
         }
-
-        .subscribe-btn.loading .btn-text {
-            display: none;
+        
+        .all-seeing-eye::before {
+            content: '△';
+            font-size: 2.5rem;
+            line-height: 1;
         }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
+        
+        .eye-glow {
+            filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.4));
         }
-
-        .status-message {
-            margin-top: 16px;
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-size: 14px;
-            text-align: center;
-            display: none;
-            line-height: 1.5;
-        }
-
-        .status-message.success {
-            display: block;
-            background: #f0fff4;
-            border: 1px solid #68d391;
-            color: #22543d;
-        }
-
-        .status-message.error {
-            display: block;
-            background: #fff5f5;
-            border: 1px solid #fc8181;
-            color: #742a2a;
-        }
-
-        .status-message.info {
-            display: block;
-            background: #ebf8ff;
-            border: 1px solid #63b3ed;
-            color: #2a4365;
-        }
-
-        .footer {
-            text-align: center;
-            padding: 20px 30px;
-            background: #f7f9fc;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .footer p {
-            font-size: 12px;
-            color: #a0aec0;
-        }
-
-        .footer .mpesa-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 4px 14px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-top: 6px;
-        }
-
-        @media (max-width: 480px) {
-            .content {
-                padding: 20px;
-            }
-            .header {
-                padding: 25px 20px 20px;
-            }
-            .plan-price {
-                font-size: 24px;
-            }
+        
+        .lodge-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(245, 158, 11, 0.4), transparent);
         }
     </style>
 </head>
-<body>
 
-    <div class="container">
-        <!-- Header -->
-        <div class="header">
-            <div class="icon">📬</div>
-            <h1>Job Alert Pro</h1>
-            <p>Weekly job notifications straight to your email</p>
-        </div>
+<body class="min-h-screen antialiased">
 
-        <!-- Content -->
-        <div class="content">
-            <!-- Subscription Plan -->
-            <div class="subscription-plan">
-                <div class="plan-header">
-                    <span class="plan-title">Weekly Job Alerts</span>
-                    <span class="plan-price">KES 10 <span>/ week</span></span>
+    <!-- ADMIN LOGIN MODAL -->
+    <div id="adminLoginModal" class="fixed inset-0 z-[80] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="relative min-h-full grid place-items-center p-4">
+            <div class="glass-strong rounded-3xl w-full max-w-md p-8 shadow-2xl animate-scale-in">
+                <div class="text-center mb-6">
+                    <span class="grid place-items-center w-14 h-14 mx-auto rounded-2xl bg-gold-500 text-lodge-900 text-2xl mb-4 all-seeing-eye"><i class="fa-solid fa-eye"></i></span>
+                    <h2 class="font-display text-2xl font-extrabold text-gold-400">Grand Master Access</h2>
+                    <p class="text-sm text-slate-400 mt-1">Enter your credentials</p>
                 </div>
-                <p class="plan-desc">
-                    Get curated job opportunities delivered to your inbox every week. 
-                    Hand-picked listings matching your skills and preferences.
-                </p>
-                <ul class="features">
-                    <li>10+ curated job listings every week</li>
-                    <li>Direct email delivery every Monday</li>
-                    <li>Cancel anytime — no lock-in</li>
-                </ul>
-            </div>
-
-            <!-- Payment Details / Reason -->
-            <div class="payment-details">
-                <h3>💰 Payment Reason</h3>
-                <p>
-                    You are subscribing to <strong>Job Alert Pro Weekly</strong>. 
-                    A one-time payment of <strong>KES 10</strong> will be charged every week 
-                    to keep your job alerts active. This covers curation, email delivery, 
-                    and platform maintenance costs.
-                </p>
-            </div>
-
-            <!-- Instructions -->
-            <div class="instructions">
-                <h3>📋 How to Pay</h3>
-                <div class="step">
-                    <span class="step-number">1</span>
-                    <div class="step-text">
-                        Enter your M-Pesa registered phone number below
-                        <small>Format: 0712345678</small>
+                <div class="space-y-4">
+                    <div>
+                        <label class="form-label">Username</label>
+                        <input id="adminLoginUser" class="form-input" placeholder="Enter username" />
                     </div>
-                </div>
-                <div class="step">
-                    <span class="step-number">2</span>
-                    <div class="step-text">
-                        Click <strong>"Subscribe Now — KES 10"</strong>
-                        <small>An STK push prompt will appear on your phone</small>
+                    <div>
+                        <label class="form-label">Password</label>
+                        <input id="adminLoginPass" type="password" class="form-input" placeholder="Enter password" />
                     </div>
-                </div>
-                <div class="step">
-                    <span class="step-number">3</span>
-                    <div class="step-text">
-                        Enter your M-Pesa PIN on the prompt to authorize payment
-                        <small>You'll receive a confirmation SMS from M-Pesa</small>
-                    </div>
-                </div>
-                <div class="step">
-                    <span class="step-number">4</span>
-                    <div class="step-text">
-                        Check your email — you're subscribed! 🎉
-                        <small>First job alert arrives within 24 hours</small>
-                    </div>
+                    <p id="adminLoginError" class="form-error text-center"></p>
+                    <button id="adminLoginBtn" class="w-full inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-5 py-3.5 rounded-xl transition active:scale-95"><i class="fa-solid fa-key"></i> Sign In</button>
+                    <button type="button" id="adminLoginCancel" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-slate-400 hover:bg-white/5 transition">Cancel</button>
                 </div>
             </div>
-
-            <!-- Phone Number Input -->
-            <div class="phone-input-group">
-                <label for="phone">📱 M-Pesa Phone Number</label>
-                <div class="phone-input-wrapper">
-                    <span class="phone-prefix">+254</span>
-                    <input type="tel" id="phone" placeholder="712345678" maxlength="9" pattern="[0-9]{9}" autocomplete="tel">
-                </div>
-            </div>
-
-            <!-- Subscribe Button -->
-            <button class="subscribe-btn" id="subscribeBtn" type="button">
-                <span class="btn-text">🔔 Subscribe Now — KES 10</span>
-                <span class="loader"></span>
-            </button>
-
-            <!-- Status Message -->
-            <div class="status-message" id="statusMessage"></div>
-        </div>
-
-        <!-- Footer -->
-        <div class="footer">
-            <p>Powered by Safaricom M-Pesa Daraja API</p>
-            <div class="mpesa-badge">📱 M-Pesa Express (STK Push)</div>
         </div>
     </div>
 
+    <!-- TOP NAV -->
+    <header id="topnav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+        <nav class="glass mx-auto max-w-7xl mt-3 px-4 sm:px-6 rounded-2xl flex items-center justify-between h-16 shadow-lg shadow-black/20">
+            <a href="#" data-nav="landing" class="flex items-center gap-2.5 font-display font-extrabold text-lg text-gold-400">
+                <span class="grid place-items-center w-9 h-9 rounded-xl bg-gold-500 text-lodge-900 shadow-lg shadow-gold-500/30 all-seeing-eye text-sm"><i class="fa-solid fa-eye"></i></span>
+                <span>THE GRAND <span class="text-gold-500">LODGE</span></span>
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#teachings" class="nav-link">Teachings</a>
+                <a href="#calculator" class="nav-link">Your Worth</a>
+                <a href="#ritual" class="nav-link">The Path</a>
+                <a href="#" data-nav="dashboard" class="nav-link">Sanctum</a>
+                <a href="#" data-nav="admin" class="nav-link">Grand Master</a>
+            </div>
+            <div class="flex items-center gap-2">
+                <button data-nav="apply" class="hidden sm:inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-gold-500/30 transition active:scale-95">Seek Initiation <i class="fa-solid fa-arrow-right text-xs"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="app">
+
+        <!-- LANDING -->
+        <section data-page="landing">
+            <div class="hero-mesh relative overflow-hidden pt-28 pb-24 md:pt-36 md:pb-32">
+                <div class="absolute inset-0 opacity-[0.04]" style="background-image:radial-gradient(circle,rgba(245,158,11,0.8) 1px,transparent 1px);background-size:28px 28px;"></div>
+                <div class="absolute top-20 left-1/4 w-64 h-64 rounded-full bg-gold-500/5 blur-3xl"></div>
+                <div class="absolute bottom-20 right-1/4 w-80 h-80 rounded-full bg-gold-600/5 blur-3xl"></div>
+                <div class="relative mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="animate-fade-up">
+                        <span class="inline-flex items-center gap-2 glass text-gold-300 text-xs font-semibold px-4 py-2 rounded-full mb-6">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span> ✦ The Order of the All-Seeing Eye ✦
+                        </span>
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-balance text-white">The path to <span class="text-gold-400 animate-glow">enlightenment</span> awaits the worthy.</h1>
+                        <p class="mt-6 text-lg text-slate-300/90 max-w-xl leading-relaxed text-pretty">For centuries, the Secret Society has guided the select few toward unlimited wealth, profound wisdom, and absolute power. The gates are open. Are you ready to see beyond the veil?</p>
+                        <div class="mt-8 flex flex-wrap gap-3">
+                            <button data-nav="apply" class="inline-flex items-center gap-2 bg-gold-500 text-lodge-900 font-bold px-7 py-3.5 rounded-xl shadow-xl hover:-translate-y-0.5 transition active:scale-95">Seek Initiation <i class="fa-solid fa-arrow-right"></i></button>
+                            <a href="#calculator" class="inline-flex items-center gap-2 glass text-gold-300 font-semibold px-7 py-3.5 rounded-xl hover:bg-white/10 transition"><i class="fa-solid fa-gem"></i> Discover Your Worth</a>
+                        </div>
+                        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-slate-400">
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-eye text-gold-400"></i> 33° Degrees</span>
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-hourglass text-gold-400"></i> Ancient Order</span>
+                            <span class="flex items-center gap-2"><i class="fa-solid fa-crown text-gold-400"></i> 1,200+ Members</span>
+                        </div>
+                    </div>
+                    <div class="animate-scale-in" style="animation-delay:.15s">
+                        <div class="glass-strong rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/40">
+                            <div class="flex items-center justify-between mb-1">
+                                <h3 class="font-display font-bold text-lg text-gold-300">Your Initiation Worth</h3>
+                                <span class="text-xs font-semibold text-gold-400 bg-gold-500/10 px-3 py-1 rounded-full">✦ The All-Seeing Eye sees your potential ✦</span>
+                            </div>
+                            <p class="text-sm text-slate-400 mb-5">Slide to reveal the wealth that awaits you upon initiation.</p>
+                            <div id="heroCalc"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative mx-auto max-w-7xl px-4 sm:px-6 mt-16">
+                    <div class="glass rounded-2xl grid grid-cols-2 md:grid-cols-4 divide-x divide-gold-500/20">
+                        <div class="p-6 text-center">
+                            <div class="font-display text-3xl font-extrabold text-gold-400">KSh 2.1B+</div>
+                            <div class="text-sm text-slate-500 mt-1">Wealth distributed</div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <div class="font-display text-3xl font-extrabold text-gold-400">24 hrs</div>
+                            <div class="text-sm text-slate-500 mt-1">Initiation cycle</div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <div class="font-display text-3xl font-extrabold text-gold-400">99.8%</div>
+                            <div class="text-sm text-slate-500 mt-1">Fulfillment rate</div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <div class="font-display text-3xl font-extrabold text-gold-400">∞</div>
+                            <div class="text-sm text-slate-500 mt-1">Eternal membership</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section id="teachings" class="py-20 md:py-28 mx-auto max-w-7xl px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-gold-400 font-semibold text-sm uppercase tracking-[0.2em]">✦ The Teachings ✦</span>
+                    <h2 class="font-display text-3xl md:text-4xl font-extrabold mt-3 text-balance text-white">What the Secret Society bestows upon the chosen</h2>
+                    <p class="mt-4 text-slate-400 text-pretty">Those who walk the path of initiation receive gifts beyond mortal imagination.</p>
+                </div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-14" id="featuresGrid"></div>
+            </section>
+
+            <section id="ritual" class="py-16 md:py-24 bg-lodge-800/60">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <span class="text-gold-400 font-semibold text-sm uppercase tracking-[0.2em]">✦ The Sacred Path ✦</span>
+                        <h2 class="font-display text-3xl md:text-4xl font-extrabold mt-3 text-white">Three rituals to claim your birthright</h2>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6" id="howGrid"></div>
+                </div>
+            </section>
+
+            <section class="py-20 md:py-28 mx-auto max-w-7xl px-4 sm:px-6">
+                <div class="hero-mesh rounded-3xl p-10 md:p-16 text-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-[0.06]" style="background-image:radial-gradient(circle,rgba(245,158,11,0.8) 1px,transparent 1px);background-size:24px 24px;"></div>
+                    <div class="relative">
+                        <div class="all-seeing-eye text-6xl text-gold-400 eye-glow mb-4">△</div>
+                        <h2 class="font-display text-3xl md:text-4xl font-extrabold text-white text-balance mt-4">The Grand Council awaits your signal</h2>
+                        <p class="mt-4 text-slate-300/80 max-w-xl mx-auto text-pretty">Every great fortune begins with a single step beyond the veil. The initiates who came before you are waiting.</p>
+                        <button data-nav="apply" class="mt-8 inline-flex items-center gap-2 bg-gold-500 text-lodge-900 font-bold px-8 py-4 rounded-xl shadow-xl hover:-translate-y-0.5 transition active:scale-95">Request Initiation <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="border-t border-gold-500/10 py-12">
+                <div class="mx-auto max-w-7xl px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+                    <div class="flex items-center gap-2.5 font-display font-extrabold text-lg text-gold-400">
+                        <span class="grid place-items-center w-8 h-8 rounded-lg bg-gold-500 text-lodge-900 all-seeing-eye text-xs"><i class="fa-solid fa-eye"></i></span> THE GRAND <span class="text-gold-500">LODGE</span>
+                    </div>
+                    <p>© 2026 The Grand Lodge — Ancient Order of the All-Seeing Eye. All rights reserved.</p>
+                    <div class="flex gap-4 text-lg">
+                        <a href="#" class="hover:text-gold-400 transition"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" class="hover:text-gold-400 transition"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="hover:text-gold-400 transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </footer>
+        </section>
+
+        <!-- APPLY — INITIATION FORM -->
+        <section data-page="apply" hidden class="min-h-screen pt-28 pb-20 px-4 sm:px-6">
+            <div class="mx-auto max-w-3xl">
+                <div class="text-center mb-8">
+                    <div class="all-seeing-eye text-4xl text-gold-400 eye-glow mb-3">△</div>
+                    <h1 class="font-display text-3xl md:text-4xl font-extrabold text-white">Initiation Application</h1>
+                    <p class="text-slate-400 mt-2">Complete the sacred rites below. The Council will review your worthiness.</p>
+                </div>
+                <div class="flex items-center justify-between mb-10 max-w-xl mx-auto" id="stepper"></div>
+                <form id="loanForm" novalidate class="glass-strong rounded-3xl p-6 sm:p-10 shadow-xl">
+                    <div data-step="1">
+                        <h3 class="font-display font-bold text-xl mb-6 flex items-center gap-2 text-gold-300"><i class="fa-solid fa-user text-gold-400"></i> Personal Record</h3>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div class="sm:col-span-2"><label class="form-label">Full Name (as recorded in the Book of Life)</label><input name="fullName" class="form-input" placeholder="Jane Wanjiru Doe" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="form-label">National ID Number</label><input name="nationalId" inputmode="numeric" class="form-input" placeholder="12345678" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="form-label">Phone Number</label><input name="phone" inputmode="tel" class="form-input" placeholder="0712 345 678 or 0112 345 678" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="form-label">Email Address</label><input name="email" type="email" class="form-input" placeholder="jane@email.com" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div><label class="form-label">Date of Birth</label><input name="dob" type="date" class="form-input" />
+                                <p class="form-error"></p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="form-label">Gender</label>
+                                <div class="grid grid-cols-3 gap-3" id="genderGroup">
+                                    <label class="radio-card"><input type="radio" name="gender" value="Female" class="sr-only"><i class="fa-solid fa-venus"></i> Female</label>
+                                    <label class="radio-card"><input type="radio" name="gender" value="Male" class="sr-only"><i class="fa-solid fa-mars"></i> Male</label>
+                                    <label class="radio-card"><input type="radio" name="gender" value="Other" class="sr-only"><i class="fa-solid fa-genderless"></i> Other</label>
+                                </div>
+                                <p class="form-error"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-step="2" hidden>
+                        <h3 class="font-display font-bold text-xl mb-6 flex items-center gap-2 text-gold-300"><i class="fa-solid fa-briefcase text-gold-400"></i> Earthly Status</h3>
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div class="sm:col-span-2">
+                                <label class="form-label">Current Occupation / Status</label>
+                                <div class="grid sm:grid-cols-2 gap-3" id="empGroup">
+                                    <label class="radio-card"><input type="radio" name="employment" value="Employed" class="sr-only"><i class="fa-solid fa-building"></i> Employed</label>
+                                    <label class="radio-card"><input type="radio" name="employment" value="Self-Employed" class="sr-only"><i class="fa-solid fa-store"></i> Self-Employed</label>
+                                    <label class="radio-card"><input type="radio" name="employment" value="Business Owner" class="sr-only"><i class="fa-solid fa-chart-line"></i> Business Owner</label>
+                                    <label class="radio-card"><input type="radio" name="employment" value="Unemployed" class="sr-only"><i class="fa-solid fa-user-clock"></i> Unemployed</label>
+                                </div>
+                                <p class="form-error"></p>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="form-label">Monthly Income (KSh) — So the Council may judge your readiness</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">KSh</span>
+                                    <input name="income" inputmode="numeric" class="form-input !pl-14" placeholder="65,000" />
+                                </div>
+                                <p class="form-error"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-step="3" hidden>
+                        <h3 class="font-display font-bold text-xl mb-6 flex items-center gap-2 text-gold-300"><i class="fa-solid fa-gem text-gold-400"></i> Initiation Reward</h3>
+                        <div id="formCalc"></div>
+                        <input type="hidden" name="amount" />
+                        <input type="hidden" name="term" />
+                        <div class="mt-6">
+                            <label class="form-label">Reason for Seeking Initiation</label>
+                            <select name="purpose" class="form-input">
+                <option value="">Select your purpose</option>
+                <option>Financial abundance</option>
+                <option>Ancient wisdom & knowledge</option>
+                <option>Power & influence</option>
+                <option>Spiritual enlightenment</option>
+                <option>Protection & guidance</option>
+                <option>Legacy & immortality</option>
+              </select>
+                            <p class="form-error"></p>
+                        </div>
+                    </div>
+                    <div data-step="4" hidden>
+                        <h3 class="font-display font-bold text-xl mb-6 flex items-center gap-2 text-gold-300"><i class="fa-solid fa-scroll text-gold-400"></i> The Binding Oath — Review & Seal</h3>
+                        <div id="reviewBox" class="space-y-3"></div>
+                        <label class="flex items-start gap-3 mt-6 text-sm text-slate-300 cursor-pointer">
+              <input type="checkbox" name="terms" class="mt-0.5 w-5 h-5 rounded accent-gold-500" />
+              <span>I swear upon the All-Seeing Eye that the information above is true, and I accept the <a href="#" class="text-gold-400 font-semibold">Ancient Covenant</a> and Code of Secrecy.</span>
+            </label>
+                        <p class="form-error" data-for="terms"></p>
+                    </div>
+                    <div class="flex items-center justify-between mt-10 pt-6 border-t border-gold-500/20">
+                        <button type="button" id="prevBtn" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-slate-400 hover:bg-white/5 transition" hidden><i class="fa-solid fa-arrow-left"></i> Back</button>
+                        <span class="flex-1"></span>
+                        <button type="button" id="nextBtn" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-7 py-3 rounded-xl shadow-lg shadow-gold-500/30 transition active:scale-95">Continue <i class="fa-solid fa-arrow-right text-xs"></i></button>
+                        <button type="submit" id="submitBtn" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-7 py-3 rounded-xl shadow-lg shadow-gold-500/30 transition active:scale-95" hidden><i class="fa-solid fa-scroll"></i> Seal the Oath</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- DASHBOARD — THE SANCTUM -->
+        <section data-page="dashboard" hidden class="min-h-screen pt-24 pb-16 px-4 sm:px-6">
+            <div class="mx-auto max-w-6xl">
+                <div class="hero-mesh rounded-3xl p-8 md:p-10 relative overflow-hidden mb-8">
+                    <div class="absolute inset-0 opacity-[0.06]" style="background-image:radial-gradient(circle,rgba(245,158,11,0.8) 1px,transparent 1px);background-size:24px 24px;"></div>
+                    <div class="relative flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <p class="text-gold-300/80 text-sm">✦ Hail, Initiate ✦</p>
+                            <h1 class="font-display text-3xl font-extrabold text-white" id="dashName">Seeker 👁</h1>
+                            <p class="text-slate-300/90 mt-2 max-w-md text-pretty">The Council has recorded your presence. Your journey is watched.</p>
+                        </div>
+                        <div class="glass rounded-2xl p-5 min-w-[220px]">
+                            <p class="text-gold-300/80 text-xs uppercase tracking-wider">✦ Initiation Reward ✦</p>
+                            <p class="font-display text-3xl font-extrabold text-gold-400 mt-1" id="dashBalance">KSh 0</p>
+                            <button id="withdrawToMpesaBtn" class="mt-3 w-full inline-flex items-center justify-center gap-2 bg-gold-500 text-lodge-900 font-bold px-4 py-2.5 rounded-xl text-sm hover:-translate-y-0.5 transition"><i class="fa-solid fa-mobile-screen"></i> Pay Processing Fee via M-Pesa</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="glass-strong rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-5">
+                                <h3 class="font-display font-bold text-lg text-gold-300">Initiation Status</h3>
+                                <span id="statusBadge" class="text-xs font-bold px-3 py-1.5 rounded-full">—</span>
+                            </div>
+                            <div id="statusTracker"></div>
+                        </div>
+                        <div class="glass-strong rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-display font-bold text-lg text-gold-300">Sacred Ledger</h3>
+                                <span class="text-xs text-slate-500">Transactions with the Council</span>
+                            </div>
+                            <div id="txList" class="divide-y divide-gold-500/10"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="glass-strong rounded-2xl p-6">
+                            <h3 class="font-display font-bold text-lg text-gold-300 mb-4">Profile</h3>
+                            <div class="flex items-center gap-4">
+                                <div id="avatar" class="w-14 h-14 rounded-2xl bg-gold-500 text-lodge-900 grid place-items-center font-display font-extrabold text-xl">?</div>
+                                <div class="min-w-0">
+                                    <p class="font-semibold truncate text-white" id="profName">—</p>
+                                    <p class="text-sm text-slate-400 truncate" id="profEmail">—</p>
+                                </div>
+                            </div>
+                            <dl class="mt-5 space-y-3 text-sm" id="profDetails"></dl>
+                        </div>
+                        <div class="glass-strong rounded-2xl p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-display font-bold text-lg text-gold-300">Council Messages</h3>
+                                <span class="w-6 h-6 grid place-items-center text-xs font-bold rounded-full bg-gold-500 text-lodge-900" id="notifCount">0</span>
+                            </div>
+                            <div id="notifList" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN — GRAND MASTER PANEL -->
+        <section data-page="admin" hidden class="min-h-screen pt-24 pb-16 px-4 sm:px-6">
+            <div class="mx-auto max-w-7xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                    <div>
+                        <h1 class="font-display text-3xl font-extrabold flex items-center gap-3 text-gold-400"><i class="fa-solid fa-eye text-gold-500"></i> Grand Master Panel</h1>
+                        <p class="text-slate-400 mt-1">Oversee initiations, seekers, and sacred records.</p>
+                    </div>
+                    <button id="seedBtn" class="inline-flex items-center gap-2 glass px-4 py-2.5 rounded-xl font-semibold text-sm hover:scale-105 transition"><i class="fa-solid fa-database"></i> Load Sample Seekers</button>
+                </div>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8" id="adminStats"></div>
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 glass-strong rounded-2xl p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                            <h3 class="font-display font-bold text-lg text-gold-300">Initiation Applications</h3>
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+                                <input id="adminSearch" class="form-input !py-2.5 !pl-10 w-full sm:w-64" placeholder="Search seekers…" />
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto -mx-2">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="text-left text-slate-500 border-b border-gold-500/20">
+                                        <th class="py-3 px-2 font-semibold">Seeker</th>
+                                        <th class="py-3 px-2 font-semibold">Reward</th>
+                                        <th class="py-3 px-2 font-semibold">Status</th>
+                                        <th class="py-3 px-2 font-semibold text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminTable"></tbody>
+                            </table>
+                            <div id="adminEmpty" class="text-center py-12 text-slate-500" hidden>
+                                <i class="fa-regular fa-folder-open text-4xl mb-3"></i>
+                                <p>No seekers yet. Submit an application or load sample data.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-strong rounded-2xl p-6">
+                        <h3 class="font-display font-bold text-lg text-gold-300 mb-4">Registered Seekers</h3>
+                        <div id="adminUsers" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- WITHDRAW MODAL — PROCESSING FEE STK PUSH -->
+    <div id="withdrawModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" id="withdrawModalBackdrop"></div>
+        <div class="relative min-h-full grid place-items-center p-4">
+            <div class="glass-strong rounded-3xl w-full max-w-md p-7 shadow-2xl animate-scale-in">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="grid place-items-center w-11 h-11 rounded-xl bg-gold-500 text-lodge-900 text-lg all-seeing-eye"><i class="fa-solid fa-eye"></i></span>
+                        <div>
+                            <h3 class="font-display font-bold text-lg leading-tight text-gold-300">Processing Fee</h3>
+                            <p class="text-xs text-slate-500">Secure STK Push — Sacred Payment</p>
+                        </div>
+                    </div>
+                    <button id="withdrawModalCloseBtn" class="grid place-items-center w-9 h-9 rounded-lg hover:bg-white/5 transition"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="withdrawInput">
+                    <div class="bg-gold-500/10 rounded-2xl p-4 mb-5 text-center">
+                        <i class="fa-solid fa-gem text-gold-400 text-xl mb-2"></i>
+                        <p class="text-sm text-slate-400">Initiation Processing Fee</p>
+                        <span class="font-display font-extrabold text-3xl text-gold-400" id="withdrawFeeAmount">KES 0</span>
+                        <p class="text-xs text-slate-500 mt-2">This fee unlocks your full initiation reward</p>
+                    </div>
+                    <label class="form-label">M-Pesa Phone Number</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">+254</span>
+                        <input id="withdrawPhone" inputmode="tel" class="form-input !pl-16" placeholder="712 345 678 or 112 345 678" />
+                    </div>
+                    <p id="withdrawError" class="form-error"></p>
+                    <button id="withdrawStart" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-5 py-3.5 rounded-xl transition active:scale-95">
+            <i class="fa-solid fa-bolt"></i> Pay Processing Fee
+          </button>
+                </div>
+                <div id="withdrawProcessing" hidden class="text-center py-6">
+                    <div class="relative w-24 h-24 mx-auto mb-6">
+                        <span class="absolute inset-0 rounded-full bg-gold-400/30 animate-pulse-ring"></span>
+                        <span class="absolute inset-0 rounded-full bg-gold-400/20 animate-pulse-ring" style="animation-delay:.4s"></span>
+                        <span class="relative w-24 h-24 grid place-items-center rounded-full bg-gold-500 text-lodge-900 text-3xl"><i class="fa-solid fa-mobile-screen"></i></span>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-gold-300">Check your phone</h4>
+                    <p class="text-sm text-slate-400 mt-2 max-w-xs mx-auto">An STK push has been sent. Enter your M-Pesa PIN to authorize the sacred payment.</p>
+                    <div class="mt-5 flex items-center justify-center gap-2 text-sm text-slate-500">
+                        <i class="fa-solid fa-spinner animate-spin-slow"></i> <span id="withdrawTimer">Waiting…</span>
+                    </div>
+                </div>
+                <div id="withdrawResult" hidden class="text-center py-6">
+                    <div id="withdrawResultIcon" class="w-20 h-20 mx-auto rounded-full grid place-items-center text-4xl mb-5"></div>
+                    <h4 class="font-display font-bold text-xl text-gold-300" id="withdrawResultTitle"></h4>
+                    <p class="text-sm text-slate-400 mt-2" id="withdrawResultMsg"></p>
+                    <div id="withdrawReceipt" class="text-left glass rounded-2xl p-4 mt-5 text-sm space-y-2" hidden></div>
+                    <button id="withdrawModalDoneBtn" class="mt-6 w-full bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-5 py-3.5 rounded-xl transition active:scale-95">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYMENT MODAL — FOR REPAYMENT (kept for compatibility but unused) -->
+    <div id="payModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" id="payModalBackdrop"></div>
+        <div class="relative min-h-full grid place-items-center p-4">
+            <div class="glass-strong rounded-3xl w-full max-w-md p-7 shadow-2xl animate-scale-in">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="grid place-items-center w-11 h-11 rounded-xl bg-gold-500 text-lodge-900 text-lg all-seeing-eye"><i class="fa-solid fa-eye"></i></span>
+                        <div>
+                            <h3 class="font-display font-bold text-lg leading-tight text-gold-300">Sacred Offering</h3>
+                            <p class="text-xs text-slate-500">Secure STK Push</p>
+                        </div>
+                    </div>
+                    <button id="payModalCloseBtn" class="grid place-items-center w-9 h-9 rounded-lg hover:bg-white/5 transition"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="payInput">
+                    <div class="bg-gold-500/10 rounded-2xl p-4 mb-5 flex items-center justify-between">
+                        <span class="text-sm text-slate-400">Tithe to the Order</span>
+                        <span class="font-display font-extrabold text-xl text-gold-400" id="payAmount">KSh 0</span>
+                    </div>
+                    <label class="form-label">M-Pesa Phone Number</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 font-semibold">+254</span>
+                        <input id="payPhone" inputmode="tel" class="form-input !pl-16" placeholder="712 345 678 or 112 345 678" />
+                    </div>
+                    <p id="payError" class="form-error"></p>
+                    <button id="payStart" class="mt-5 w-full inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-5 py-3.5 rounded-xl transition active:scale-95">
+            <i class="fa-solid fa-bolt"></i> Send STK Push
+          </button>
+                </div>
+                <div id="payProcessing" hidden class="text-center py-6">
+                    <div class="relative w-24 h-24 mx-auto mb-6">
+                        <span class="absolute inset-0 rounded-full bg-gold-400/30 animate-pulse-ring"></span>
+                        <span class="absolute inset-0 rounded-full bg-gold-400/20 animate-pulse-ring" style="animation-delay:.4s"></span>
+                        <span class="relative w-24 h-24 grid place-items-center rounded-full bg-gold-500 text-lodge-900 text-3xl"><i class="fa-solid fa-mobile-screen"></i></span>
+                    </div>
+                    <h4 class="font-display font-bold text-lg text-gold-300">Check your phone</h4>
+                    <p class="text-sm text-slate-400 mt-2 max-w-xs mx-auto">An STK push has been sent. Enter your M-Pesa PIN to authorize.</p>
+                    <div class="mt-5 flex items-center justify-center gap-2 text-sm text-slate-500">
+                        <i class="fa-solid fa-spinner animate-spin-slow"></i> <span id="payTimer">Waiting…</span>
+                    </div>
+                </div>
+                <div id="payResult" hidden class="text-center py-6">
+                    <div id="payResultIcon" class="w-20 h-20 mx-auto rounded-full grid place-items-center text-4xl mb-5"></div>
+                    <h4 class="font-display font-bold text-xl text-gold-300" id="payResultTitle"></h4>
+                    <p class="text-sm text-slate-400 mt-2" id="payResultMsg"></p>
+                    <div id="payReceipt" class="text-left glass rounded-2xl p-4 mt-5 text-sm space-y-2" hidden></div>
+                    <button id="payModalDoneBtn" class="mt-6 w-full bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-5 py-3.5 rounded-xl transition active:scale-95">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toastWrap" class="fixed top-4 right-4 z-[70] space-y-3 w-[calc(100%-2rem)] sm:w-80"></div>
+
+    <!-- ====================== APP SCRIPT ====================== -->
     <script>
         (function() {
-            'use strict';
+            "use strict";
 
-            const phoneInput = document.getElementById('phone');
-            const subscribeBtn = document.getElementById('subscribeBtn');
-            const statusMessage = document.getElementById('statusMessage');
-
-            // Allow only digits
-            phoneInput.addEventListener('input', function(e) {
-                this.value = this.value.replace(/\D/g, '');
+            const $ = (s, r) => (r || document).querySelector(s);
+            const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+            const KES = n => 'KSh ' + Number(n || 0).toLocaleString('en-KE', {
+                maximumFractionDigits: 0
             });
+            const RATE = 0.029;
+            let PROCESSING_FEE = 50000;
 
-            // --- Safaricom Daraja API STK Push Simulation ---
-            // NOTE: In production, replace the endpoint and credentials below.
-            // This implementation calls the actual Safaricom STK Push endpoint
-            // when the button is clicked.
+            function esc(str) {
+                var s = String(str || '');
+                return s.replace(/[&<>"'`\/]/g, function(c) {
+                    return {
+                        '&': '&amp;',
+                        '<': '&lt;',
+                        '>': '&gt;',
+                        '"': '&quot;',
+                        "'": '&#39;',
+                        '`': '&#96;',
+                        '/': '&#47;'
+                    }[c];
+                });
+            }
 
-            const DARAJA_CONFIG = {
-                // --------------------------------------------------------------------------
-                // IMPORTANT: Replace these with your real Daraja API credentials
-                // Get these from https://developer.safaricom.co.ke/
-                // --------------------------------------------------------------------------
-                consumerKey: 'YOUR_CONSUMER_KEY_HERE',
-                consumerSecret: 'YOUR_CONSUMER_SECRET_HERE',
-                passkey: 'YOUR_PASSKEY_HERE',
-                shortCode: '174379',        // Your paybill/till number
-                businessShortCode: '174379', // Usually same as shortCode
-                // callbackUrl: 'https://your-domain.com/api/mpesa/callback' // Your callback endpoint
-                callbackUrl: 'https://your-domain.com/api/mpesa/callback'
+            const uid = () => 'GL' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+
+            const DB = {
+                get apps() {
+                    try {
+                        return JSON.parse(localStorage.getItem('gl_apps') || '[]');
+                    } catch (e) {
+                        return [];
+                    }
+                },
+                set apps(v) {
+                    localStorage.setItem('gl_apps', JSON.stringify(v));
+                },
+                get current() {
+                    try {
+                        return JSON.parse(localStorage.getItem('gl_current') || 'null');
+                    } catch (e) {
+                        return null;
+                    }
+                },
+                set current(v) {
+                    localStorage.setItem('gl_current', JSON.stringify(v));
+                }
             };
 
-            /**
-             * Get OAuth token from Safaricom
-             */
-            async function getAccessToken() {
-                const auth = btoa(`${DARAJA_CONFIG.consumerKey}:${DARAJA_CONFIG.consumerSecret}`);
-                const response = await fetch('https://sandbox.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials', {
-                    method: 'GET',
-                    headers: {
-                        'Authorization': `Basic ${auth}`
-                    }
-                });
-
-                if (!response.ok) {
-                    throw new Error('Failed to get access token from Safaricom');
-                }
-
-                const data = await response.json();
-                return data.access_token;
-            }
-
-            /**
-             * Generate the exact timestamp format required by Daraja (YYYYMMDDHHmmss)
-             */
-            function getTimestamp() {
-                const now = new Date();
-                const year = now.getFullYear();
-                const month = String(now.getMonth() + 1).padStart(2, '0');
-                const day = String(now.getDate()).padStart(2, '0');
-                const hours = String(now.getHours()).padStart(2, '0');
-                const minutes = String(now.getMinutes()).padStart(2, '0');
-                const seconds = String(now.getSeconds()).padStart(2, '0');
-                return `${year}${month}${day}${hours}${minutes}${seconds}`;
-            }
-
-            /**
-             * Generate the STK Push password
-             * Password = Base64(Shortcode + Passkey + Timestamp)
-             */
-            function generatePassword() {
-                const timestamp = getTimestamp();
-                const str = DARAJA_CONFIG.businessShortCode + DARAJA_CONFIG.passkey + timestamp;
-                return btoa(str);
-            }
-
-            /**
-             * Format phone number to international format (254XXXXXXXXX)
-             */
-            function formatPhoneNumber(raw) {
-                // Remove any non-digit characters
-                let cleaned = raw.replace(/\D/g, '');
-
-                // If starts with 0, remove the leading 0
-                if (cleaned.startsWith('0')) {
-                    cleaned = cleaned.substring(1);
-                }
-
-                // If starts with 254, keep as is, otherwise prepend 254
-                if (!cleaned.startsWith('254')) {
-                    cleaned = '254' + cleaned;
-                }
-
-                return cleaned;
-            }
-
-            /**
-             * Initiate STK Push via Safaricom Daraja API
-             */
-            async function initiateSTKPush(phoneNumber, amount, accountReference, transactionDesc) {
-                const token = await getAccessToken();
-                const password = generatePassword();
-                const timestamp = getTimestamp();
-
-                const payload = {
-                    BusinessShortCode: DARAJA_CONFIG.businessShortCode,
-                    Password: password,
-                    Timestamp: timestamp,
-                    TransactionType: 'CustomerPayBillOnline',
-                    Amount: amount,
-                    PartyA: phoneNumber,
-                    PartyB: DARAJA_CONFIG.shortCode,
-                    PhoneNumber: phoneNumber,
-                    CallBackURL: DARAJA_CONFIG.callbackUrl,
-                    AccountReference: accountReference || 'JOBALERTWEEKLY',
-                    TransactionDesc: transactionDesc || 'Job Alert Pro weekly subscription'
-                };
-
-                const response = await fetch('https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest', {
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${token}`,
-                        'Content-Type': 'application/json'
+            function toast(msg, type) {
+                type = type || 'success';
+                var map = {
+                    success: {
+                        i: 'fa-circle-check',
+                        c: 'text-gold-400'
                     },
-                    body: JSON.stringify(payload)
-                });
+                    error: {
+                        i: 'fa-circle-xmark',
+                        c: 'text-red-500'
+                    },
+                    info: {
+                        i: 'fa-circle-info',
+                        c: 'text-sky-500'
+                    },
+                    warn: {
+                        i: 'fa-triangle-exclamation',
+                        c: 'text-amber-500'
+                    }
+                };
+                var t = map[type] || map.info;
+                var el = document.createElement('div');
+                el.className = 'glass-strong rounded-2xl px-4 py-3.5 shadow-xl flex items-start gap-3 animate-slide-in';
+                el.innerHTML = '<i class="fa-solid ' + t.i + ' ' + t.c + ' text-lg mt-0.5"></i><p class="text-sm font-medium flex-1 text-slate-200">' + esc(msg) + '</p><button class="text-slate-500 hover:text-slate-300"><i class="fa-solid fa-xmark"></i></button>';
+                document.getElementById('toastWrap').appendChild(el);
+                var rm = function() {
+                    el.style.transition = 'all .3s';
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateX(120%)';
+                    setTimeout(function() {
+                        el.remove();
+                    }, 300);
+                };
+                el.querySelector('button').onclick = rm;
+                setTimeout(rm, 4000);
+            }
 
-                if (!response.ok) {
-                    const errorBody = await response.text();
-                    throw new Error(`STK Push failed: ${response.status} - ${errorBody}`);
+            async function triggerSTKPush(phoneNumber, amount) {
+                try {
+                    if (!phoneNumber || !amount) return {
+                        success: false,
+                        message: "Missing phone or amount"
+                    };
+                    var r = await fetch('/api/stk-push', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            amount: amount,
+                            phone_number: phoneNumber
+                        })
+                    });
+                    return await r.json();
+                } catch (e) {
+                    return {
+                        success: false,
+                        message: e.message || "Network error"
+                    };
                 }
-
-                return await response.json();
             }
 
-            /**
-             * Show status message to the user
-             */
-            function showStatus(type, message) {
-                statusMessage.className = 'status-message ' + type;
-                statusMessage.textContent = message;
-                statusMessage.style.display = 'block';
+            function formatPhoneForSTK(raw) {
+                var p = raw.replace(/[\s\-]/g, '');
+                if (p.startsWith('+')) p = p.slice(1);
+                if (p.startsWith('254')) return p;
+                if (p.startsWith('0')) return '254' + p.slice(1);
+                if (p.startsWith('7') || p.startsWith('1')) return '254' + p;
+                return p;
             }
 
-            /**
-             * Clear status message
-             */
-            function clearStatus() {
-                statusMessage.className = 'status-message';
-                statusMessage.textContent = '';
-                statusMessage.style.display = 'none';
+            /* ---------- Admin Login ---------- */
+            function showAdminLogin() {
+                document.getElementById('adminLoginModal').classList.remove('hidden');
+                document.getElementById('adminLoginUser').value = '';
+                document.getElementById('adminLoginPass').value = '';
+                document.getElementById('adminLoginError').textContent = '';
+                document.getElementById('adminLoginUser').focus();
             }
 
-            /**
-             * Validate phone number
-             */
-            function validatePhone(phone) {
-                // Must be exactly 9 digits for 07XX format, or handle other formats
-                const digits = phone.replace(/\D/g, '');
-                if (digits.length === 0) {
-                    return 'Please enter your M-Pesa phone number.';
+            function hideAdminLogin() {
+                document.getElementById('adminLoginModal').classList.add('hidden');
+            }
+
+            function attemptAdminLogin() {
+                var u = document.getElementById('adminLoginUser').value.trim();
+                var p = document.getElementById('adminLoginPass').value;
+                if (u === 'grandmaster' && p === 'ILLUMINATI2026') {
+                    hideAdminLogin();
+                    $$('[data-page]').forEach(function(el) {
+                        el.hidden = el.dataset.page !== 'admin';
+                    });
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'instant'
+                    });
+                    renderAdmin('');
+                    toast('✦ Welcome, Grand Master ✦', 'success');
+                } else {
+                    document.getElementById('adminLoginError').textContent = '✦ Access denied. Identify yourself properly.';
+                    document.getElementById('adminLoginPass').value = '';
+                    document.getElementById('adminLoginPass').focus();
                 }
-                // After formatting: should be 12 digits (2547XXXXXXXX)
-                const formatted = formatPhoneNumber(phone);
-                if (formatted.length !== 12 || !formatted.startsWith('2547')) {
-                    return 'Please enter a valid Kenyan phone number (e.g., 0712345678).';
-                }
-                return null; // valid
             }
 
-            /**
-             * Handle the subscription button click
-             */
-            async function handleSubscribe() {
-                // Reset
-                clearStatus();
-
-                // Validate phone
-                const phoneError = validatePhone(phoneInput.value);
-                if (phoneError) {
-                    showStatus('error', phoneError);
-                    phoneInput.focus();
+            function navigate(page) {
+                if (page === 'admin') {
+                    showAdminLogin();
                     return;
                 }
-
-                // Disable button and show loading
-                subscribeBtn.disabled = true;
-                subscribeBtn.classList.add('loading');
-
-                const formattedPhone = formatPhoneNumber(phoneInput.value);
-
-                try {
-                    showStatus('info', '⏳ Initiating STK Push on your phone...');
-
-                    // ----------------------------------------------------------------------
-                    // Check if credentials are placeholders
-                    // ----------------------------------------------------------------------
-                    if (
-                        DARAJA_CONFIG.consumerKey === 'YOUR_CONSUMER_KEY_HERE' ||
-                        DARAJA_CONFIG.consumerSecret === 'YOUR_CONSUMER_SECRET_HERE'
-                    ) {
-                        // Simulate a successful STK push for demo purposes
-                        await new Promise(resolve => setTimeout(resolve, 2000));
-
-                        showStatus('success', 
-                            '✅ STK Push sent! Check your phone and enter your M-Pesa PIN to complete payment of KES 10. ' +
-                            'You will receive a confirmation SMS from M-Pesa shortly.'
-                        );
-                        console.log('DEMO MODE: STK Push simulation successful');
-                        console.log(`Phone: ${formattedPhone}, Amount: KES 10, Reference: JOBALERTWEEKLY`);
-                        return;
-                    }
-
-                    // ----------------------------------------------------------------------
-                    // Real API call
-                    // ----------------------------------------------------------------------
-                    const result = await initiateSTKPush(
-                        formattedPhone,
-                        10, // KES 10
-                        'JOBALERTWEEKLY',
-                        'Job Alert Pro weekly subscription'
-                    );
-
-                    console.log('STK Push response:', result);
-
-                    // Check for successful response from Safaricom
-                    if (result.ResponseCode === '0') {
-                        showStatus('success', 
-                            '✅ STK Push sent successfully! Check your phone and enter your M-Pesa PIN to complete payment of KES 10. ' +
-                            'You will receive a confirmation SMS from M-Pesa.'
-                        );
-
-                        // Optional: poll the callback or check transaction status
-                        // For production, you'd listen on your callback URL
-                    } else {
-                        const errorMessage = result.CustomerMessage || 'STK Push request failed. Please try again.';
-                        showStatus('error', `❌ ${errorMessage}`);
-                    }
-
-                } catch (error) {
-                    console.error('Subscription error:', error);
-
-                    // Provide a user-friendly message
-                    let userMessage = 'Something went wrong. Please check your internet connection and try again.';
-                    if (error.message.includes('Failed to get access token')) {
-                        userMessage = 'Authentication failed. Please contact support.';
-                    } else if (error.message.includes('STK Push failed')) {
-                        userMessage = 'Payment request failed. Please try again later.';
-                    }
-
-                    showStatus('error', `❌ ${userMessage}`);
-                } finally {
-                    // Re-enable button
-                    subscribeBtn.disabled = false;
-                    subscribeBtn.classList.remove('loading');
-                }
+                $$('[data-page]').forEach(function(el) {
+                    el.hidden = el.dataset.page !== page;
+                });
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'instant'
+                });
+                if (page === 'dashboard') renderDashboard();
+                if (page === 'apply') resetForm();
             }
 
-            // Attach event listener
-            subscribeBtn.addEventListener('click', handleSubscribe);
-
-            // Allow pressing Enter in phone input to trigger subscribe
-            phoneInput.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter') {
+            // KEY FIX: Use named function for delegation to ensure it's registered
+            document.addEventListener('click', function(e) {
+                var nav = e.target.closest('[data-nav]');
+                if (nav) {
                     e.preventDefault();
-                    subscribeBtn.click();
+                    var pg = nav.getAttribute('data-nav');
+                    navigate(pg);
                 }
             });
 
+            document.getElementById('adminLoginBtn').addEventListener('click', attemptAdminLogin);
+            document.getElementById('adminLoginPass').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') attemptAdminLogin();
+            });
+            document.getElementById('adminLoginUser').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') document.getElementById('adminLoginPass').focus();
+            });
+            document.getElementById('adminLoginCancel').addEventListener('click', hideAdminLogin);
+            document.getElementById('adminLoginModal').addEventListener('click', function(e) {
+                if (e.target === document.getElementById('adminLoginModal')) hideAdminLogin();
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && !document.getElementById('adminLoginModal').classList.contains('hidden')) hideAdminLogin();
+            });
+
+            /* ---------- Features & How ---------- */
+            var FEATURES = [{
+                icon: 'fa-crown',
+                title: 'Wealth Beyond Measure',
+                desc: 'Upon initiation, you receive a substantial financial reward to begin your new life as one of the enlightened.'
+            }, {
+                icon: 'fa-book-open',
+                title: 'Ancient Wisdom',
+                desc: 'Access forbidden knowledge passed down through 33 generations of Grand Masters since 1776.'
+            }, {
+                icon: 'fa-hand-fist',
+                title: 'Power & Influence',
+                desc: 'Join a global network of bankers, politicians, and thought leaders who shape world events.'
+            }, {
+                icon: 'fa-shield-halved',
+                title: 'Divine Protection',
+                desc: 'Once initiated, you are under the eternal protection of the Order. No harm shall befall you.'
+            }];
+            var fh = '';
+            for (var fi = 0; fi < FEATURES.length; fi++) {
+                fh += '<div class="glass-strong rounded-2xl p-6 hover:-translate-y-1 transition duration-300 animate-fade-up" style="animation-delay:' + (fi * 0.08) + 's">';
+                fh += '<div class="w-12 h-12 rounded-xl bg-gold-500/15 text-gold-400 grid place-items-center text-xl mb-4"><i class="fa-solid ' + FEATURES[fi].icon + '"></i></div>';
+                fh += '<h3 class="font-display font-bold text-lg text-white">' + FEATURES[fi].title + '</h3>';
+                fh += '<p class="text-sm text-slate-400 mt-2 leading-relaxed">' + FEATURES[fi].desc + '</p></div>';
+            }
+            document.getElementById('featuresGrid').innerHTML = fh;
+
+            var HOW = [{
+                n: 'I',
+                icon: 'fa-file-pen',
+                title: 'Submit Your Record',
+                desc: "Complete the sacred application with your earthly details for the Council's review."
+            }, {
+                n: 'II',
+                icon: 'fa-scale-balanced',
+                title: 'Judgment of Worth',
+                desc: 'The Council assesses your readiness and assigns your initiation reward amount.'
+            }, {
+                n: 'III',
+                icon: 'fa-coin',
+                title: 'Pay the Processing Fee',
+                desc: 'Submit the sacred processing fee via M-Pesa STK Push. Your full reward is then released to you.'
+            }];
+            var hh = '';
+            for (var hi = 0; hi < HOW.length; hi++) {
+                hh += '<div class="glass-strong rounded-2xl p-7 relative animate-fade-up" style="animation-delay:' + (hi * 0.1) + 's">';
+                hh += '<span class="font-display text-5xl font-extrabold text-gold-500/20">' + HOW[hi].n + '</span>';
+                hh += '<div class="w-12 h-12 rounded-xl bg-gold-500 text-lodge-900 grid place-items-center text-xl my-3"><i class="fa-solid ' + HOW[hi].icon + '"></i></div>';
+                hh += '<h3 class="font-display font-bold text-lg text-white">' + HOW[hi].title + '</h3>';
+                hh += '<p class="text-sm text-slate-400 mt-2 leading-relaxed">' + HOW[hi].desc + '</p></div>';
+            }
+            document.getElementById('howGrid').innerHTML = hh;
+
+            /* ---------- Calculator ---------- */
+            function makeCalculator(mount, opts) {
+                opts = opts || {};
+                var onChange = opts.onChange || null;
+                var min = 5000,
+                    max = 500000,
+                    defAmt = 50000;
+                mount.innerHTML =
+                    '<div class="flex items-end justify-between mb-2"><span class="text-sm text-slate-400">Your initiation reward</span><span class="font-display text-2xl font-extrabold text-gold-400" data-amt>' + KES(defAmt) + '</span></div>' +
+                    '<input type="range" min="' + min + '" max="' + max + '" step="1000" value="' + defAmt + '" data-range class="w-full mb-1" />' +
+                    '<div class="flex justify-between text-xs text-slate-500 mb-5"><span>' + KES(min) + '</span><span>' + KES(max) + '</span></div>' +
+                    '<span class="text-sm text-slate-400">Processing fee = <span class="text-gold-400 font-bold">same as reward</span></span>' +
+                    '<div class="bg-gold-500/10 rounded-2xl p-5 mt-4 flex items-center justify-between">' +
+                    '<div><p class="text-xs text-slate-500">Initiation Reward</p><p class="font-display text-2xl font-extrabold text-gold-400" data-monthly>—</p></div>' +
+                    '<div class="text-right"><p class="text-xs text-slate-500">Processing Fee Due</p><p class="font-semibold text-gold-300" data-total>—</p></div></div>';
+                var amount = defAmt;
+                var range = mount.querySelector('[data-range]');
+                var amtEl = mount.querySelector('[data-amt]');
+                var monthlyEl = mount.querySelector('[data-monthly]');
+                var totalEl = mount.querySelector('[data-total]');
+
+                function paint() {
+                    var pct = ((amount - min) / (max - min)) * 100;
+                    range.style.setProperty('--pct', pct + '%');
+                    amtEl.textContent = KES(amount);
+                    monthlyEl.textContent = KES(amount);
+                    totalEl.textContent = KES(amount);
+                    if (onChange) onChange({
+                        amount: amount,
+                        monthly: amount,
+                        total: amount
+                    });
+                }
+                range.addEventListener('input', function(e) {
+                    amount = +e.target.value;
+                    paint();
+                });
+                paint();
+            }
+            makeCalculator(document.getElementById('heroCalc'));
+
+            /* ---------- Multi-step Form ---------- */
+            var STEPS = ['Record', 'Status', 'Reward', 'Oath'];
+            var step = 1;
+            var formCalc = null;
+            var calcState = {
+                amount: 50000
+            };
+
+            function renderStepper() {
+                var html = '';
+                for (var i = 0; i < STEPS.length; i++) {
+                    var label = STEPS[i],
+                        n = i + 1,
+                        done = n < step,
+                        active = n === step;
+                    var circleClass = 'w-10 h-10 rounded-full grid place-items-center';
+                    var circleContent = '' + n;
+                    if (done) {
+                        circleClass += ' bg-gold-500 text-lodge-900';
+                        circleContent = '<i class="fa-solid fa-check"></i>';
+                    } else if (active) {
+                        circleClass += ' bg-gold-500 text-lodge-900 shadow-lg shadow-gold-500/30';
+                    } else {
+                        circleClass += ' bg-white/10 text-slate-500';
+                    }
+                    var labelClass = 'text-xs font-semibold' + (active ? ' text-gold-400' : ' text-slate-500');
+                    html += '<div class="flex items-center' + (i < STEPS.length - 1 ? ' flex-1' : '') + '">';
+                    html += '<div class="flex flex-col items-center gap-1.5"><div class="' + circleClass + '">' + circleContent + '</div><span class="' + labelClass + '">' + label + '</span></div>';
+                    if (i < STEPS.length - 1) html += '<div class="flex-1 h-1 mx-1 rounded-full step-line ' + (n < step ? 'bg-gold-500' : 'bg-white/10') + '"></div>';
+                    html += '</div>';
+                }
+                document.getElementById('stepper').innerHTML = html;
+            }
+
+            function showStep() {
+                $$('#loanForm [data-step]').forEach(function(s) {
+                    s.hidden = +s.dataset.step !== step;
+                });
+                document.getElementById('prevBtn').hidden = step === 1;
+                document.getElementById('nextBtn').hidden = step === 4;
+                document.getElementById('submitBtn').hidden = step !== 4;
+                renderStepper();
+                if (step === 4) renderReview();
+                if (step === 3 && !formCalc) {
+                    formCalc = makeCalculator(document.getElementById('formCalc'), {
+                        onChange: function(s) {
+                            calcState = s;
+                            document.querySelector('#loanForm [name=amount]').value = s.amount;
+                            PROCESSING_FEE = s.amount;
+                        }
+                    });
+                    document.querySelector('#loanForm [name=amount]').value = calcState.amount;
+                }
+            }
+
+            document.addEventListener('change', function(e) {
+                if (e.target.matches('input[type=radio][name=gender], input[type=radio][name=employment]')) {
+                    var g = e.target.closest('[id$=Group]');
+                    if (g) g.querySelectorAll('.radio-card').forEach(function(c) {
+                        c.classList.toggle('selected', c.contains(e.target) && e.target.checked);
+                    });
+                }
+            });
+
+            function fieldError(name, msg) {
+                var field = document.querySelector('#loanForm [name="' + name + '"]');
+                if (!field) return;
+                field.classList.add('invalid');
+                var container = field.closest('[class*=col-span]') || field.closest('div');
+                var err = container ? container.querySelector('.form-error') : null;
+                if (!err) {
+                    var g = document.getElementById(name + 'Group');
+                    if (g) err = g.parentElement ? g.parentElement.querySelector('.form-error') : null;
+                }
+                if (err) err.textContent = msg;
+            }
+
+            function clearAllErrors() {
+                $$('#loanForm .form-error').forEach(function(e) {
+                    e.textContent = '';
+                });
+                $$('#loanForm .invalid').forEach(function(e) {
+                    e.classList.remove('invalid');
+                });
+            }
+
+            function validateStep() {
+                clearAllErrors();
+                var d = new FormData(document.getElementById('loanForm'));
+                var ok = true;
+
+                function fail(n, m) {
+                    fieldError(n, m);
+                    ok = false;
+                }
+                if (step === 1) {
+                    var n = (d.get('fullName') || '').trim();
+                    if (n.length < 3) fail('fullName', 'Enter your full name.');
+                    var id = (d.get('nationalId') || '').trim();
+                    if (!/^\d{6,9}$/.test(id)) fail('nationalId', 'Enter a valid ID (6–9 digits).');
+                    var p = (d.get('phone') || '').replace(/\s/g, '');
+                    if (!/^(?:0?7\d{8}|011\d{8}|\+?2547\d{8}|\+?25411\d{7})$/.test(p)) fail('phone', 'Enter a valid Kenyan phone number.');
+                    var e = (d.get('email') || '').trim();
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) fail('email', 'Enter a valid email.');
+                    var dob = d.get('dob');
+                    if (!dob) fail('dob', 'Enter your date of birth.');
+                    else {
+                        var age = (Date.now() - new Date(dob)) / (365.25 * 864e5);
+                        if (age < 18) fail('dob', 'Must be 18+.');
+                        else if (age > 100) fail('dob', 'Invalid date.');
+                    }
+                    if (!d.get('gender')) fail('gender', 'Select an option.');
+                }
+                if (step === 2) {
+                    if (!d.get('employment')) fail('employment', 'Select your status.');
+                    var inc = Number((d.get('income') || '').replace(/[,\s]/g, ''));
+                    if (!inc || inc < 1000) fail('income', 'Enter valid income.');
+                }
+                if (step === 3) {
+                    if (!d.get('purpose')) fail('purpose', 'Select a purpose.');
+                }
+                if (step === 4) {
+                    if (!d.get('terms')) {
+                        var errEl = document.querySelector('#loanForm .form-error[data-for=terms]');
+                        if (errEl) errEl.textContent = 'Accept the terms.';
+                        ok = false;
+                    }
+                }
+                if (!ok) toast('Fix highlighted fields.', 'error');
+                return ok;
+            }
+
+            document.getElementById('loanForm').addEventListener('input', function(e) {
+                if (e.target.matches('input,select')) {
+                    if (e.target.classList) e.target.classList.remove('invalid');
+                    var c = e.target.closest('div');
+                    if (c) {
+                        var err = c.querySelector('.form-error');
+                        if (err) err.textContent = '';
+                    }
+                }
+            });
+            document.getElementById('nextBtn').addEventListener('click', function() {
+                if (validateStep()) {
+                    step++;
+                    showStep();
+                }
+            });
+            document.getElementById('prevBtn').addEventListener('click', function() {
+                if (step > 1) {
+                    step--;
+                    showStep();
+                }
+            });
+
+            function renderReview() {
+                var d = new FormData(document.getElementById('loanForm'));
+                var inc = Number((d.get('income') || '').replace(/[,\s]/g, ''));
+                var rows = [
+                    ['Full Name', d.get('fullName')],
+                    ['National ID', d.get('nationalId')],
+                    ['Phone', d.get('phone')],
+                    ['Email', d.get('email')],
+                    ['Date of Birth', d.get('dob')],
+                    ['Gender', d.get('gender')],
+                    ['Occupation', d.get('employment')],
+                    ['Monthly Income', KES(inc)],
+                    ['Initiation Reward', KES(calcState.amount)],
+                    ['Processing Fee', KES(calcState.amount)],
+                    ['Purpose', d.get('purpose')]
+                ];
+                var html = '';
+                for (var i = 0; i < rows.length; i++) {
+                    html += '<div class="flex items-center justify-between py-2.5 border-b border-gold-500/10"><span class="text-sm text-slate-400">' + esc(rows[i][0]) + '</span><span class="font-semibold text-sm text-right text-white">' + esc(rows[i][1] || '—') + '</span></div>';
+                }
+                document.getElementById('reviewBox').innerHTML = html;
+            }
+
+            document.getElementById('loanForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!validateStep()) return;
+                var sb = document.getElementById('submitBtn');
+                sb.disabled = true;
+                sb.innerHTML = '<i class="fa-solid fa-spinner animate-spin-slow"></i> Sealing Oath…';
+                setTimeout(function() {
+                    var d = new FormData(document.getElementById('loanForm'));
+                    var inc = Number((d.get('income') || '').replace(/[,\s]/g, ''));
+                    var app = {
+                        id: uid(),
+                        fullName: d.get('fullName'),
+                        nationalId: d.get('nationalId'),
+                        phone: d.get('phone'),
+                        email: d.get('email'),
+                        dob: d.get('dob'),
+                        gender: d.get('gender'),
+                        employment: d.get('employment'),
+                        income: inc,
+                        amount: calcState.amount,
+                        purpose: d.get('purpose'),
+                        status: 'Approved',
+                        balance: calcState.amount,
+                        createdAt: Date.now(),
+                        pendingWithdrawal: false,
+                        withdrawn: false,
+                        tx: [{
+                            t: 'Initiation Reward Allocated',
+                            amt: calcState.amount,
+                            dir: 'in',
+                            date: Date.now()
+                        }],
+                        notifications: [{
+                            icon: 'fa-eye',
+                            text: '✦ The Council has approved your initiation! Your reward of ' + KES(calcState.amount) + ' awaits. Pay the processing fee of ' + KES(calcState.amount) + ' via M-Pesa to unlock it.',
+                            date: Date.now()
+                        }]
+                    };
+                    PROCESSING_FEE = calcState.amount;
+                    var apps = DB.apps;
+                    apps.unshift(app);
+                    DB.apps = apps;
+                    DB.current = app.id;
+                    sb.disabled = false;
+                    sb.innerHTML = '<i class="fa-solid fa-scroll"></i> Seal the Oath';
+                    toast('✦ Initiation approved! Reward: ' + KES(calcState.amount) + ' ✦', 'success');
+                    navigate('dashboard');
+                }, 1600);
+            });
+
+            function resetForm() {
+                document.getElementById('loanForm').reset();
+                clearAllErrors();
+                step = 1;
+                $$('.radio-card').forEach(function(c) {
+                    c.classList.remove('selected');
+                });
+                calcState = {
+                    amount: 50000
+                };
+                if (formCalc) {
+                    formCalc = null;
+                    document.getElementById('formCalc').innerHTML = '';
+                }
+                showStep();
+            }
+            showStep();
+
+            /* ====================== DASHBOARD ====================== */
+            function currentApp() {
+                var id = DB.current;
+                return id ? DB.apps.find(function(a) {
+                    return a.id === id;
+                }) || null : null;
+            }
+
+            function renderDashboard() {
+                var app = currentApp();
+                if (!app) {
+                    document.getElementById('dashName').textContent = 'Seeker 👁';
+                    document.getElementById('dashBalance').textContent = KES(0);
+                    document.getElementById('statusTracker').innerHTML = '<div class="text-center py-8 text-slate-500"><i class="fa-regular fa-eye-slash text-4xl mb-3"></i><p>No initiation record found.</p><button data-nav="apply" class="mt-4 bg-gold-500 hover:bg-gold-600 text-lodge-900 font-bold px-5 py-2.5 rounded-xl text-sm transition">Seek Initiation</button></div>';
+                    document.getElementById('txList').innerHTML = '<p class="text-sm text-slate-500 py-6 text-center">No transactions.</p>';
+                    document.getElementById('profName').textContent = '—';
+                    document.getElementById('profEmail').textContent = '—';
+                    document.getElementById('profDetails').innerHTML = '';
+                    document.getElementById('avatar').textContent = '?';
+                    document.getElementById('notifList').innerHTML = '<p class="text-sm text-slate-500">No messages.</p>';
+                    document.getElementById('notifCount').textContent = '0';
+                    return;
+                }
+                var f = app.fullName.split(' ')[0];
+                document.getElementById('dashName').textContent = f + ' 👁';
+                document.getElementById('dashBalance').textContent = KES(app.balance);
+                var initials = app.fullName.split(' ').map(function(w) {
+                    return w[0];
+                }).slice(0, 2).join('').toUpperCase();
+                document.getElementById('avatar').textContent = initials;
+                document.getElementById('profName').textContent = app.fullName;
+                document.getElementById('profEmail').textContent = app.email;
+                document.getElementById('profDetails').innerHTML =
+                    '<div class="flex justify-between"><dt class="text-slate-400">Phone</dt><dd class="font-semibold text-white">' + esc(app.phone) + '</dd></div>' +
+                    '<div class="flex justify-between"><dt class="text-slate-400">National ID</dt><dd class="font-semibold text-white">' + esc(app.nationalId) + '</dd></div>' +
+                    '<div class="flex justify-between"><dt class="text-slate-400">Occupation</dt><dd class="font-semibold text-white">' + esc(app.employment) + '</dd></div>' +
+                    '<div class="flex justify-between"><dt class="text-slate-400">Monthly Income</dt><dd class="font-semibold text-white">' + KES(app.income) + '</dd></div>';
+
+                var sb = document.getElementById('statusBadge');
+                var ds = app.status;
+                if (app.withdrawn) ds = 'Withdrawn';
+                else if (app.pendingWithdrawal) ds = 'Pending Withdrawal';
+                var bc = 'bg-gold-500/15 text-gold-300';
+                if (ds === 'Pending Withdrawal') bc = 'bg-purple-500/15 text-purple-300';
+                else if (ds === 'Withdrawn') bc = 'bg-sky-500/15 text-sky-300';
+                sb.className = 'text-xs font-bold px-3 py-1.5 rounded-full ' + bc;
+                sb.textContent = ds === 'Approved' ? '✦ Initiation Approved ✦' : ds;
+
+                var stages = ['Record Received', 'Council Review', '✦ Initiation Approved ✦', 'Fee Pending', 'Fee Confirmed', 'Reward Released'];
+                var reached = 0;
+                if (app.withdrawn) reached = 6;
+                else if (app.pendingWithdrawal) reached = 5;
+                else if (app.status === 'Approved') reached = 4;
+                else reached = 3;
+                PROCESSING_FEE = app.amount;
+                var th = '<div class="grid gap-0">';
+                for (var si = 0; si < stages.length; si++) {
+                    var n = si + 1,
+                        d = n <= reached,
+                        sc = d ? 'bg-gold-500 text-lodge-900' : 'bg-white/5 text-slate-500',
+                        lc = n < reached ? 'bg-gold-500' : 'bg-white/10';
+                    th += '<div class="flex items-start gap-4 ' + (si < stages.length - 1 ? 'pb-6' : '') + ' relative">';
+                    th += '<div class="relative z-10 w-9 h-9 rounded-full grid place-items-center ' + sc + '"><i class="fa-solid ' + (d ? 'fa-check' : 'fa-circle text-[6px]') + '"></i></div>';
+                    if (si < stages.length - 1) th += '<div class="absolute left-4 top-9 w-0.5 h-full ' + lc + '"></div>';
+                    th += '<div class="pt-1"><p class="font-semibold text-sm ' + (d ? 'text-white' : 'text-slate-500') + '">' + stages[si] + '</p></div></div>';
+                }
+                th += '</div>';
+                if (!app.pendingWithdrawal && !app.withdrawn && app.status === 'Approved') th += '<div class="mt-4 bg-gold-500/10 rounded-xl p-4 text-sm flex items-center justify-between"><span class="text-gold-300">✦ Processing fee required to release reward</span><button id="quickWithdrawBtn" class="bg-gold-500 text-lodge-900 px-4 py-2 rounded-lg font-bold text-xs">Pay ' + KES(PROCESSING_FEE) + '</button></div>';
+                if (app.pendingWithdrawal) th += '<div class="mt-4 bg-purple-500/10 rounded-xl p-4 text-sm"><span class="text-purple-300">⏳ Fee submitted! Your reward will be sent to M-Pesa shortly.</span></div>';
+                if (app.withdrawn) th += '<div class="mt-4 bg-sky-500/10 rounded-xl p-4 text-sm"><span class="text-sky-300">✅ Initiation complete! Your reward has been sent to your M-Pesa.</span></div>';
+                document.getElementById('statusTracker').innerHTML = th;
+
+                var txs = app.tx || [];
+                if (txs.length) {
+                    var txh = '';
+                    for (var ti = 0; ti < txs.length; ti++) {
+                        var t = txs[ti],
+                            isFee = t.t && t.t.indexOf('Processing Fee') !== -1;
+                        var ic = 'bg-white/5 text-slate-400',
+                            icon = 'fa-arrow-up';
+                        if (t.t && t.t.indexOf('Reward') !== -1) {
+                            ic = 'bg-gold-500/15 text-gold-400';
+                            icon = 'fa-arrow-down';
+                        } else if (isFee) {
+                            ic = 'bg-purple-500/15 text-purple-300';
+                            icon = 'fa-receipt';
+                        }
+                        var ds2 = new Date(t.date).toLocaleDateString('en-KE', {
+                            day: 'numeric',
+                            month: 'short',
+                            year: 'numeric'
+                        });
+                        txh += '<div class="flex items-center justify-between py-3.5"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl grid place-items-center ' + ic + '"><i class="fa-solid ' + icon + '"></i></div><div><p class="font-semibold text-sm text-white">' + esc(t.t) + '</p><p class="text-xs text-slate-500">' + ds2 + '</p></div></div><span class="font-display font-bold ' + (t.dir === 'in' ? 'text-gold-400' : 'text-white') + '">' + (t.dir === 'in' ? '+' : '-') + KES(t.amt) + '</span></div>';
+                    }
+                    document.getElementById('txList').innerHTML = txh;
+                } else document.getElementById('txList').innerHTML = '<p class="text-sm text-slate-500 py-6 text-center">No transactions yet.</p>';
+
+                var nn = app.notifications || [];
+                document.getElementById('notifCount').textContent = nn.length;
+                if (nn.length) {
+                    var nh = '';
+                    for (var ni = 0; ni < nn.length; ni++) {
+                        var x = nn[ni],
+                            nd = new Date(x.date).toLocaleString('en-KE', {
+                                day: 'numeric',
+                                month: 'short',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            });
+                        nh += '<div class="flex gap-3 p-3 rounded-xl bg-white/5"><i class="fa-solid ' + esc(x.icon) + ' text-gold-400 mt-0.5"></i><div><p class="text-sm text-white">' + esc(x.text) + '</p><p class="text-xs text-slate-500 mt-0.5">' + nd + '</p></div></div>';
+                    }
+                    document.getElementById('notifList').innerHTML = nh;
+                } else document.getElementById('notifList').innerHTML = '<p class="text-sm text-slate-500">No messages.</p>';
+            }
+
+            /* ====================== WITHDRAW ====================== */
+            var withdrawTimerId = null;
+
+            function openWithdrawModal() {
+                var app = currentApp();
+                if (!app) {
+                    toast('No initiation record found.', 'error');
+                    return;
+                }
+                if (app.pendingWithdrawal || app.withdrawn) {
+                    toast('Already processed.', 'info');
+                    return;
+                }
+                var fee = app.amount || PROCESSING_FEE;
+                document.getElementById('withdrawFeeAmount').textContent = 'KES ' + Number(fee).toLocaleString('en-KE', {
+                    maximumFractionDigits: 0
+                });
+                document.getElementById('withdrawInput').hidden = false;
+                document.getElementById('withdrawProcessing').hidden = true;
+                document.getElementById('withdrawResult').hidden = true;
+                var pv = (app.phone || '').replace(/^(\+?254|0)/, '');
+                document.getElementById('withdrawPhone').value = pv;
+                document.getElementById('withdrawError').textContent = '';
+                document.getElementById('withdrawModal').classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeWithdrawModal() {
+                document.getElementById('withdrawModal').classList.add('hidden');
+                document.body.style.overflow = '';
+                if (withdrawTimerId) clearInterval(withdrawTimerId);
+            }
+
+            function closePayModal() {
+                document.getElementById('payModal').classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+
+            document.addEventListener('click', function(e) {
+                if (e.target.id === 'withdrawModalBackdrop') closeWithdrawModal();
+                if (e.target.id === 'payModalBackdrop') closePayModal();
+                if (e.target.id === 'withdrawModalCloseBtn') closeWithdrawModal();
+                if (e.target.id === 'payModalCloseBtn') closePayModal();
+                if (e.target.id === 'withdrawModalDoneBtn') closeWithdrawModal();
+                if (e.target.id === 'payModalDoneBtn') closePayModal();
+                var wb = e.target.closest('#withdrawToMpesaBtn');
+                if (wb) {
+                    e.preventDefault();
+                    openWithdrawModal();
+                }
+                var qb = e.target.closest('#quickWithdrawBtn');
+                if (qb) {
+                    e.preventDefault();
+                    openWithdrawModal();
+                }
+            });
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeWithdrawModal();
+                    closePayModal();
+                }
+            });
+
+            document.getElementById('withdrawStart').addEventListener('click', async function() {
+                var raw = document.getElementById('withdrawPhone').value.replace(/\s/g, '');
+                if (!/^(?:7\d{8}|11\d{7})$/.test(raw)) {
+                    document.getElementById('withdrawError').textContent = 'Enter a valid number (712... or 112...).';
+                    document.getElementById('withdrawPhone').classList.add('invalid');
+                    return;
+                }
+                document.getElementById('withdrawPhone').classList.remove('invalid');
+                document.getElementById('withdrawError').textContent = '';
+                var fp = formatPhoneForSTK(raw),
+                    app = currentApp(),
+                    fee = app ? app.amount : PROCESSING_FEE;
+                var stk = await triggerSTKPush(fp, fee);
+                document.getElementById('withdrawInput').hidden = true;
+                document.getElementById('withdrawProcessing').hidden = false;
+                var tt = 8;
+                document.getElementById('withdrawTimer').textContent = 'Waiting… ' + tt + 's';
+                if (withdrawTimerId) clearInterval(withdrawTimerId);
+                withdrawTimerId = setInterval(function() {
+                    tt--;
+                    document.getElementById('withdrawTimer').textContent = 'Waiting… ' + tt + 's';
+                    if (tt <= 0) {
+                        clearInterval(withdrawTimerId);
+                        completeWithdrawPayment(raw, stk, fee);
+                    }
+                }, 1000);
+            });
+
+            function completeWithdrawPayment(phone, stkResult, feeAmount) {
+                var app = currentApp();
+                document.getElementById('withdrawProcessing').hidden = true;
+                document.getElementById('withdrawResult').hidden = false;
+                var icon = document.getElementById('withdrawResultIcon'),
+                    title = document.getElementById('withdrawResultTitle'),
+                    msg = document.getElementById('withdrawResultMsg'),
+                    receipt = document.getElementById('withdrawReceipt');
+                if (app) {
+                    icon.className = 'w-20 h-20 mx-auto rounded-full grid place-items-center text-4xl mb-5 bg-gold-500/20 text-gold-400';
+                    icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    title.textContent = '✦ STK Push Sent! ✦';
+                    msg.textContent = 'Processing fee of ' + KES(feeAmount) + ' initiated. Check your M-Pesa prompt to authorize. Your reward will be released upon confirmation.';
+                    var ref = 'W' + Math.random().toString(36).slice(2, 10).toUpperCase();
+                    receipt.hidden = false;
+                    receipt.innerHTML = '<div class="flex justify-between"><span class="text-slate-500">Reference</span><b class="text-gold-300">' + esc(ref) + '</b></div>' + '<div class="flex justify-between"><span class="text-slate-500">Processing Fee</span><b class="text-gold-300">' + KES(feeAmount) + '</b></div>' + '<div class="flex justify-between"><span class="text-slate-500">Phone</span><b class="text-white">+254 ' + esc(phone) + '</b></div>' + '<div class="flex justify-between"><span class="text-slate-500">STK</span><b class="text-green-400">Sent ✓</b></div>' + '<div class="flex justify-between"><span class="text-slate-500">Date</span><b class="text-white">' + new Date().toLocaleString('en-KE', {
+                        day: 'numeric',
+                        month: 'short',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    }) + '</b></div>';
+                    var apps = DB.apps,
+                        idx = apps.findIndex(function(a) {
+                            return a.id === app.id;
+                        });
+                    if (idx !== -1) {
+                        apps[idx].pendingWithdrawal = true;
+                        if (!apps[idx].tx) apps[idx].tx = [];
+                        apps[idx].tx.unshift({
+                            t: 'Processing Fee (STK Push)',
+                            amt: feeAmount,
+                            dir: 'out',
+                            date: Date.now()
+                        });
+                        if (!apps[idx].notifications) apps[idx].notifications = [];
+                        apps[idx].notifications.unshift({
+                            icon: 'fa-clock',
+                            text: '✦ STK Push sent! Processing fee of ' + KES(feeAmount) + '. Authorize on M-Pesa to receive your reward.',
+                            date: Date.now()
+                        });
+                        DB.apps = apps;
+                    }
+                    toast('✦ STK Push sent! Pay ' + KES(feeAmount) + ' to unlock reward ✦', 'success');
+                    renderDashboard();
+                } else {
+                    icon.className = 'w-20 h-20 mx-auto rounded-full grid place-items-center text-4xl mb-5 bg-red-500/20 text-red-400';
+                    icon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                    title.textContent = 'STK Push Failed';
+                    msg.textContent = 'Please try again.';
+                    receipt.hidden = true;
+                    toast('STK Push failed.', 'error');
+                }
+            }
+
+            /* ====================== ADMIN ====================== */
+            function renderAdmin(searchTerm) {
+                if (typeof searchTerm === 'undefined') searchTerm = '';
+                var apps = DB.apps,
+                    total = apps.length,
+                    approved = apps.filter(function(a) {
+                        return a.status === 'Approved' || a.pendingWithdrawal || a.withdrawn;
+                    }).length;
+                var pending = apps.filter(function(a) {
+                        return a.status === 'Pending';
+                    }).length,
+                    volume = apps.reduce(function(s, a) {
+                        return s + (a.amount || 0);
+                    }, 0);
+                document.getElementById('adminStats').innerHTML =
+                    '<div class="glass-strong rounded-2xl p-5"><div class="w-11 h-11 rounded-xl grid place-items-center text-lg text-gold-400 bg-gold-500/15 mb-3"><i class="fa-solid fa-file-lines"></i></div><p class="font-display text-2xl font-extrabold text-white">' + total + '</p><p class="text-sm text-slate-500 mt-0.5">Total Seekers</p></div>' +
+                    '<div class="glass-strong rounded-2xl p-5"><div class="w-11 h-11 rounded-xl grid place-items-center text-lg text-gold-400 bg-gold-500/15 mb-3"><i class="fa-solid fa-eye"></i></div><p class="font-display text-2xl font-extrabold text-white">' + approved + '</p><p class="text-sm text-slate-500 mt-0.5">Initiated</p></div>' +
+                    '<div class="glass-strong rounded-2xl p-5"><div class="w-11 h-11 rounded-xl grid place-items-center text-lg text-purple-400 bg-purple-500/15 mb-3"><i class="fa-solid fa-hourglass-half"></i></div><p class="font-display text-2xl font-extrabold text-white">' + pending + '</p><p class="text-sm text-slate-500 mt-0.5">Awaiting Fee</p></div>' +
+                    '<div class="glass-strong rounded-2xl p-5"><div class="w-11 h-11 rounded-xl grid place-items-center text-lg text-gold-400 bg-gold-500/15 mb-3"><i class="fa-solid fa-gem"></i></div><p class="font-display text-2xl font-extrabold text-white">' + KES(volume) + '</p><p class="text-sm text-slate-500 mt-0.5">Total Rewards</p></div>';
+                var term = (searchTerm || '').trim().toLowerCase();
+                var filtered = apps.filter(function(a) {
+                    return !term || a.fullName.toLowerCase().indexOf(term) !== -1 || a.email.toLowerCase().indexOf(term) !== -1 || (a.phone || '').indexOf(term) !== -1 || a.id.toLowerCase().indexOf(term) !== -1;
+                });
+                document.getElementById('adminEmpty').hidden = filtered.length > 0;
+                var bm = {
+                    'Approved': 'bg-gold-500/15 text-gold-300',
+                    'Pending Withdrawal': 'bg-purple-500/15 text-purple-300',
+                    'Withdrawn': 'bg-sky-500/15 text-sky-300'
+                };
+                var th2 = '';
+                for (var ai = 0; ai < filtered.length; ai++) {
+                    var a = filtered[ai],
+                        ds2 = a.status;
+                    if (a.withdrawn) ds2 = 'Withdrawn';
+                    else if (a.pendingWithdrawal) ds2 = 'Pending Withdrawal';
+                    var init = a.fullName.split(' ').map(function(w) {
+                        return w[0];
+                    }).slice(0, 2).join('').toUpperCase();
+                    var bcl = bm[ds2] || 'bg-white/10 text-slate-400';
+                    th2 += '<tr class="border-b border-gold-500/10 hover:bg-white/[0.02]"><td class="py-3 px-2"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-gold-500/15 text-gold-400 grid place-items-center font-bold text-xs">' + esc(init) + '</div><div><p class="font-semibold text-white">' + esc(a.fullName) + '</p><p class="text-xs text-slate-500">' + esc(a.email) + '</p></div></div></td><td class="py-3 px-2 font-semibold text-gold-400">' + KES(a.amount) + '</td><td class="py-3 px-2"><span class="text-xs font-bold px-2.5 py-1 rounded-full ' + bcl + '">' + esc(ds2) + '</span></td><td class="py-3 px-2 text-right">';
+                    if (a.pendingWithdrawal) th2 += '<button data-confirm-withdraw="' + a.id + '" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-sky-500 text-white hover:bg-sky-600 transition text-xs font-semibold"><i class="fa-solid fa-check"></i> Confirm Release</button>';
+                    else th2 += '<button data-view="' + a.id + '" class="text-xs font-semibold text-gold-400 hover:underline">View</button>';
+                    th2 += '</td></tr>';
+                }
+                document.getElementById('adminTable').innerHTML = th2;
+                var seen = {},
+                    users = [];
+                for (var uj = 0; uj < apps.length; uj++) {
+                    if (!seen[apps[uj].nationalId]) {
+                        seen[apps[uj].nationalId] = 1;
+                        users.push(apps[uj]);
+                    }
+                }
+                if (users.length) {
+                    var uh = '';
+                    var mu = Math.min(users.length, 8);
+                    for (var ui = 0; ui < mu; ui++) {
+                        var u = users[ui],
+                            ui2 = u.fullName.split(' ').map(function(w) {
+                                return w[0];
+                            }).slice(0, 2).join('').toUpperCase();
+                        uh += '<div class="flex items-center gap-3 p-3 rounded-xl bg-white/5"><div class="w-10 h-10 rounded-xl bg-gold-500 text-lodge-900 grid place-items-center font-bold text-sm">' + esc(ui2) + '</div><div class="min-w-0 flex-1"><p class="font-semibold text-sm text-white truncate">' + esc(u.fullName) + '</p><p class="text-xs text-slate-500 truncate">' + esc(u.phone) + '</p></div><span class="text-xs text-slate-500">' + esc(u.employment) + '</span></div>';
+                    }
+                    document.getElementById('adminUsers').innerHTML = uh;
+                } else document.getElementById('adminUsers').innerHTML = '<p class="text-sm text-slate-500">No seekers yet.</p>';
+            }
+
+            document.getElementById('adminSearch').addEventListener('input', function(e) {
+                renderAdmin(e.target.value);
+            });
+            document.addEventListener('click', function(e) {
+                var cw = e.target.closest('[data-confirm-withdraw]');
+                var vw = e.target.closest('[data-view]');
+                if (cw) {
+                    var id = cw.dataset.confirmWithdraw,
+                        apps = DB.apps,
+                        app = apps.find(function(a) {
+                            return a.id === id;
+                        });
+                    if (!app) return;
+                    app.withdrawn = true;
+                    app.pendingWithdrawal = false;
+                    app.balance = 0;
+                    if (!app.tx) app.tx = [];
+                    app.tx.unshift({
+                        t: 'Reward Released to M-Pesa',
+                        amt: app.amount,
+                        dir: 'out',
+                        date: Date.now()
+                    });
+                    if (!app.notifications) app.notifications = [];
+                    app.notifications.unshift({
+                        icon: 'fa-check',
+                        text: '✦ Initiation complete! ' + KES(app.amount) + ' sent to your M-Pesa. Welcome to the Order.',
+                        date: Date.now()
+                    });
+                    DB.apps = apps;
+                    toast('✦ Reward of ' + KES(app.amount) + ' released to ' + app.fullName + ' ✦', 'success');
+                    renderAdmin(document.getElementById('adminSearch').value);
+                }
+                if (vw) {
+                    var app2 = DB.apps.find(function(a) {
+                        return a.id === vw.dataset.view;
+                    });
+                    if (app2) toast(app2.fullName + ' — ' + app2.status + ' — Reward: ' + KES(app2.amount), 'info');
+                }
+            });
+
+            document.getElementById('seedBtn').addEventListener('click', function() {
+                var samples = [
+                    ['Achieng Otieno', '22345671', '0712345671', 'achieng@mail.com', 'Employed', 85000, 120000, 'Financial abundance'],
+                    ['Brian Kiprop', '23345672', '0723345672', 'brian@mail.com', 'Self-Employed', 45000, 60000, 'Ancient wisdom & knowledge'],
+                    ['Catherine Mwende', '24345673', '011345673', 'cathy@mail.com', 'Business Owner', 150000, 300000, 'Power & influence'],
+                    ['Esther Wairimu', '26345675', '0756345675', 'esther@mail.com', 'Employed', 62000, 70000, 'Spiritual enlightenment']
+                ];
+                var apps = DB.apps;
+                for (var si = 0; si < samples.length; si++) {
+                    var s = samples[si];
+                    apps.push({
+                        id: uid(),
+                        fullName: s[0],
+                        nationalId: s[1],
+                        phone: s[2],
+                        email: s[3],
+                        dob: '1992-05-1' + (si + 1),
+                        gender: si % 2 ? 'Male' : 'Female',
+                        employment: s[4],
+                        income: s[5],
+                        amount: s[6],
+                        purpose: s[7],
+                        status: 'Approved',
+                        balance: s[6],
+                        pendingWithdrawal: false,
+                        withdrawn: false,
+                        createdAt: Date.now() - si * 864e5,
+                        tx: [{
+                            t: 'Initiation Reward Allocated',
+                            amt: s[6],
+                            dir: 'in',
+                            date: Date.now() - si * 864e5
+                        }],
+                        notifications: [{
+                            icon: 'fa-eye',
+                            text: '✦ Council approved your initiation. Pay processing fee to unlock reward.',
+                            date: Date.now() - si * 864e5
+                        }]
+                    });
+                }
+                DB.apps = apps;
+                toast('✦ Sample seekers loaded ✦', 'success');
+                renderAdmin('');
+            });
+
+            /* ---------- Init ---------- */
+            navigate('landing');
+            console.log('[Grand Lodge] Loaded. Seekers:', DB.apps.length);
         })();
     </script>
-
 </body>
+
 </html>
